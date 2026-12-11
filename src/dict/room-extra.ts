@@ -81,7 +81,81 @@ const content: PageContent = {
         { 'en-US': 'Mineral:', 'zh-CN': '矿物：' },
         { 'en-US': 'Sign:', 'zh-CN': '签名：' },
         { 'en-US': 'Safe mode', 'zh-CN': '安全模式' },
-        { 'en-US': 'Regenerate', 'zh-CN': '重新生成' }
+        { 'en-US': 'Regenerate', 'zh-CN': '重新生成' },
+
+        // ---------------------------------------------------------------- 房间状态 / 工具按钮
+        { 'en-US': 'WAITING FOR DATA', 'zh-CN': '等待数据中' },
+        { 'en-US': 'Too many tabs opened', 'zh-CN': '打开的标签页太多了' },
+        { 'en-US': 'NO DATA', 'zh-CN': '暂无数据' },
+        { 'en-US': 'Try to choose another game tick', 'zh-CN': '试试选择另一个游戏 tick' },
+        { 'en-US': 'using the timeline at the top', 'zh-CN': '使用顶部的时间轴' },
+        { 'en-US': 'Room is not available yet', 'zh-CN': '房间还不可用' },
+        { 'en-US': 'Leave simulation', 'zh-CN': '退出模拟' },
+        { 'en-US': 'Share', 'zh-CN': '分享' },
+        { 'en-US': 'Copy', 'zh-CN': '复制' },
+        { 'en-US': 'Select your room', 'zh-CN': '选择你的房间' },
+        { 'en-US': 'Another area', 'zh-CN': '其他区域' },
+        {
+            'en-US': /^Speed: (.+) tick\/s$/,
+            'zh-CN': (text: string) => text.replace(/^Speed: (.+) tick\/s$/, '速度：$1 tick/秒')
+        },
+        {
+            'en-US': /^Tick # ?(.+)$/,
+            'zh-CN': (text: string) => text.replace(/^Tick # ?(.+)$/, 'Tick #$1')
+        },
+
+        // ---------------------------------------------------------------- 显示设置里的建筑名
+        { 'en-US': 'Container', 'zh-CN': '集装箱' },
+        { 'en-US': 'Controller', 'zh-CN': '控制器' },
+        { 'en-US': 'C. Wall', 'zh-CN': '城墙' },
+        { 'en-US': 'Deposit', 'zh-CN': '沉积物' },
+        { 'en-US': 'Extension', 'zh-CN': '扩展' },
+        { 'en-US': 'Extractor', 'zh-CN': '抽取器' },
+        { 'en-US': 'Factory', 'zh-CN': '工厂' },
+        { 'en-US': 'Keeper Lair', 'zh-CN': '守护者巢穴' },
+        { 'en-US': 'Lab', 'zh-CN': '实验室' },
+        { 'en-US': 'Link', 'zh-CN': '连接器' },
+        { 'en-US': 'Mineral', 'zh-CN': '矿物' },
+        { 'en-US': 'Nuker', 'zh-CN': '核弹发射井' },
+        { 'en-US': 'Observer', 'zh-CN': '观察者' },
+        { 'en-US': 'Power Bank', 'zh-CN': 'Power 银行' },
+        { 'en-US': 'Power Spawn', 'zh-CN': 'Power Spawn' },
+        { 'en-US': 'Rampart', 'zh-CN': '壁垒' },
+        { 'en-US': 'Road', 'zh-CN': '道路' },
+        { 'en-US': 'Source', 'zh-CN': '能量源' },
+        { 'en-US': 'Storage', 'zh-CN': '仓库' },
+        { 'en-US': 'Swamp', 'zh-CN': '沼泽' },
+        { 'en-US': 'Terminal', 'zh-CN': '终端' },
+        { 'en-US': 'Tower', 'zh-CN': '塔' },
+        { 'en-US': 'Wall', 'zh-CN': '墙' },
+        { 'en-US': 'Invader', 'zh-CN': '入侵者' },
+        { 'en-US': 'Player 1', 'zh-CN': '玩家 1' },
+
+        // ---------------------------------------------------------------- 房间操作 / 时间轴
+        { 'en-US': 'Place your spawn', 'zh-CN': '放置你的 spawn' },
+        { 'en-US': 'Choose location', 'zh-CN': '选择位置' },
+        { 'en-US': 'about safe mode', 'zh-CN': '关于安全模式' },
+        { 'en-US': 'Restore', 'zh-CN': '恢复' },
+        { 'en-US': 'Overlay:', 'zh-CN': '叠加显示：' },
+        { 'en-US': 'Rotate creep on click', 'zh-CN': '点击时旋转 creep' },
+        { 'en-US': 'Update object', 'zh-CN': '更新对象' },
+        { 'en-US': 'Auto create creeps', 'zh-CN': '自动创建 creep' },
+        { 'en-US': 'View / Pan', 'zh-CN': '查看 / 拖动' },
+        { 'en-US': 'View', 'zh-CN': '查看' },
+        { 'en-US': 'Previous tick', 'zh-CN': '上一个 tick' },
+        { 'en-US': 'Next tick', 'zh-CN': '下一个 tick' },
+        { 'en-US': 'Play / Pause', 'zh-CN': '播放 / 暂停' },
+        { 'en-US': 'Decrease speed', 'zh-CN': '减速' },
+        { 'en-US': 'Increase speed', 'zh-CN': '加速' },
+        {
+            'en-US': /^([-+]\d+) ticks$/,
+            'zh-CN': (text: string) => {
+                const m = /^([-+])(\d+) ticks$/.exec(text)
+                if (!m) return text
+                return `${m[1] === '-' ? '后退' : '前进'} ${m[2]} tick`
+            }
+        }
+
     ]
 }
 
