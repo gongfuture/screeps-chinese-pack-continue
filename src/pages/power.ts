@@ -241,6 +241,6 @@ style.innerHTML = `
     font-size: 11px;
 }
 `
-document.querySelector('head').appendChild(style)
+document.querySelector('head')?.appendChild(style)
 
 export default content

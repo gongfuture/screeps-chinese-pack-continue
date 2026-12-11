@@ -1,56 +1,45 @@
-# Screeps-chinese-pack
+# screeps-chinese-pack
 
-![build badge](https://github.com/screeps-cn/screeps-chinese-pack/workflows/BUILD/badge.svg)
-![Base on](https://img.shields.io/badge/Base%20on-Tampermonkey-blue)
-[![Coverage Status](https://coveralls.io/repos/github/screeps-cn/screeps-chinese-pack/badge.svg?branch=screeps-chinese-pack)](https://coveralls.io/github/screeps-cn/screeps-chinese-pack?branch=screeps-chinese-pack)
+A Simplified Chinese localization userscript for the Screeps web client (screeps.com/a).
 
-A [tampermonkey script](https://www.tampermonkey.net/) for translating the [screeps.com](https://screeps.com) content to Chinese. It is spontaneously created and maintained by Screeps Chinese players. Click [here](./CONTRIBUTING.md) to see how to join this project!
+This is a rewrite and continuation of the community script [HoPGoldy/screeps-chinese-pack](https://github.com/HoPGoldy/screeps-chinese-pack) (v1.3, last updated in 2021), updated for everything the official client gained since then: seasons lobby, arena, power era, the new market, the runtime tab, pixelization shop, and so on.
 
-This script is published on **[greasyfork - screeps-chinese-pack](https://greasyfork.org/scripts/416651-screeps-chinese-pack)**, refer to [installing-user-scripts](https://greasyfork.org/help/installing-user-scripts) for installation.
+## Install
 
-# require
-
-- node `>=10.13.0`
-- yarn `latest`
-- tampermonkey `latest` (*in your browser*)
-
-# how to use
-
-## Install dependencies
+1. Install [Tampermonkey](https://www.tampermonkey.net/) (or Violentmonkey).
+2. Open:
 
 ```
-yarn install
+https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack/main/dist/screeps-chinese-pack.user.js
 ```
 
-## local develop
+3. Reload https://screeps.com/a/ — a green `中` dot appears in the bottom-right corner when it is active.
 
-Enter `edge://extensions` or `chrome://extensions` in the browser address bar and check the Tampermonkey Details button to **allow access to the file URLs**.
+## Usage
 
-Execute the following commands in the project directory, and the `dist/main.js` will be generated in the same directory.
+| Action | Effect |
+| --- | --- |
+| Click the `中` dot | Toggle localization on/off (turning it off restores English) |
+| `Alt + Shift + Z` | Same as above |
+| `Alt + Shift + R` | Re-translate the current page |
 
+Debug API (browser console): `__screepsZhPack.stats()`, `.report()`, `.refresh()`, `.disable()`.
+
+## What is not translated on purpose
+
+Code editor, console output, the memory viewer, usernames, chat, `pre`/`code` samples and news feeds. Translating them only breaks copying and pasting.
+
+## Development
+
+```bash
+npm install
+npm run build     # -> dist/screeps-chinese-pack.user.js
+npm test          # jsdom integration tests against the built bundle
+npm run typecheck
 ```
-yarn start
-```
 
-Open Tampermonkey, create a new script and fill in the following content, you need to **modify the path after file:// to your corresponding local file path**:
+Coverage tooling lives in `dev/` — see the Chinese README for the full workflow.
 
-```js
-// ==UserScript==
-// @name         screeps-chinese-pack-dev
-// @match        https://screeps.com/*
-// @require      file://e:\project\screeps-chinese-pack\dist\main.js
-// ==/UserScript==
-```
+## License
 
-Then edit the files in the `/src` directory and refresh the browser to see your changes.
-
-## Thanks
-
-This project and the Screeps-cn community are completely self-sustaining, thanks to those who have contributed! If you have made a contribution but have not found your name below, please contact us in time:
-
-[HoPGoldy](https://github.com/HoPGoldy),
-[masterkeze](https://github.com/masterkeze),
-[NSKMaki](https://github.com/NSKMaki),
-[LOSKIw](https://github.com/LOSKIw).
-
-*The ranking depends on participation date.*
+MIT. Original work © 2020 huang puguang (HoPGoldy); v2 updates © 2026 gongfuture. See [LICENSE](LICENSE).

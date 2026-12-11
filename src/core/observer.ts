@@ -1,0 +1,91 @@
+import { TRANSLATE_ATTRS } from '../config'
+import { runSelectorRules, translateElementAttrs, translateSubtree } from './engine'
+import { loadForHash } from './store'
+
+/** 待处理节点 */
+const pending = new Set<Node>()
+let scheduled = false
+let observer: MutationObserver | null = null
+/** 全量重扫回调（页面切路由时用） */
+let onFullRescan: (() => void) | null = null
+
+/** 把节点排进队列，等下一帧统一处理 */
+export const schedule = function (node?: Node): void {
+    if (node) pending.add(node)
+    if (scheduled) return
+    scheduled = true
+    requestAnimationFrame(flush)
+}
+
+/** 立即处理队列 */
+export const flush = function (): void {
+    scheduled = false
+
+    // 路由变了就换一套词典，并整体重扫一次
+    if (loadForHash(document.location.hash)) {
+        pending.clear()
+        onFullRescan?.()
+        return
+    }
+
+    if (pending.size === 0) {
+        runSelectorRules()
+        return
+    }
+
+    for (const node of pending) {
+        if (!node.isConnected) continue
+        translateSubtree(node)
+    }
+    pending.clear()
+    runSelectorRules()
+}
+
+/** 收集 MutationRecord 里值得处理的节点 */
+const collect = function (records: MutationRecord[]): void {
+    for (const record of records) {
+        if (record.type === 'childList') {
+            record.addedNodes.forEach((node) => {
+                if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) pending.add(node)
+            })
+        } else if (record.type === 'characterData') {
+            pending.add(record.target)
+        } else if (record.type === 'attributes') {
+            if (record.target.nodeType === Node.ELEMENT_NODE) {
+                translateElementAttrs(record.target as Element)
+            }
+        }
+    }
+}
+
+/**
+ * 启动监听
+ */
+export const startObserver = function (rescan: () => void): void {
+    onFullRescan = rescan
+    if (observer) return
+
+    observer = new MutationObserver((records) => {
+        collect(records)
+        if (!scheduled) {
+            scheduled = true
+            requestAnimationFrame(flush)
+        }
+    })
+
+    observer.observe(document.body, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: [...TRANSLATE_ATTRS]
+    })
+
+    window.addEventListener('hashchange', () => schedule())
+}
+
+export const stopObserver = function (): void {
+    observer?.disconnect()
+    observer = null
+    pending.clear()
+}

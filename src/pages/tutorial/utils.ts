@@ -20,7 +20,7 @@ export const getObjectiveTranslationContent = function (contents: MultipleMap, l
             'selector': '.objective > .fa-caret-right',
             'zh-CN': (el: HTMLElement) => {
                 // 获取到原始对象
-                const objectiveEl = el.parentElement
+                const objectiveEl = el.parentElement as HTMLElement
                 // 倒叙匹配翻译文本，因为前面有个小箭头，匹配起来会更浪费性能
                 const targetContentKey = contentsIndex.find(key => trim(objectiveEl.innerHTML).endsWith(key))
                 if (!targetContentKey) return

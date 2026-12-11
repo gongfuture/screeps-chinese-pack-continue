@@ -1,0 +1,42 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: typecheck
+        run: npm run typecheck
+
+      - name: build
+        run: npm run build
+
+      - name: test
+        run: npm test
+
+      - name: dist must be up to date
+        run: |
+          if ! git diff --quiet -- dist; then
+            echo "::error::dist/ 与源码不一致，请本地执行 npm run build 后提交"
+            git diff --stat -- dist
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screeps-chinese-pack
+          path: dist/screeps-chinese-pack.user.js

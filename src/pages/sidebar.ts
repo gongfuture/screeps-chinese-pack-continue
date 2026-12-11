@@ -55,18 +55,8 @@ const content: PageContent = {
         { 'en-US': /\d+ rooms/, 'zh-CN': (text: string) => text.replace('rooms', '个房间') },
         { 'en-US': 'now.', 'zh-CN': '了。' },
 
-        // 阻止翻译左侧边栏头部的赛季服倒计时
-        {
-            'selector': 'app-time-left',
-            /**
-             * 因为这个元素会因为未知原因销毁重建一次，导致单纯通过 dontTranslate 设置的禁止翻译被清掉了
-             * 所以这里加个延迟，等元素重建完成后再添加禁止翻译
-             */
-            'zh-CN': () => setTimeout(() => {
-                const el = document.body.querySelector('app-time-left')
-                el.stopTranslateSearch = true
-            }, 1000)
-        },
+        // 阻止翻译左侧边栏头部的赛季服倒计时（元素会被重建，所以每轮都重新打标记）
+        dontTranslate('app-time-left'),
 
         // 重生确认框
         {

@@ -1,0 +1,34 @@
+# 更新日志
+
+## 2.0.0 — 2026-12-12
+
+对照 2021 年的 v1.3 重写，跟进官方这几年的界面改动。
+
+### 引擎
+
+- 文本改为**原地修改** `Text.data`，不再替换节点：Angular 的绑定和动态内容（数字、倒计时、列表刷新）不再被破坏
+- 新增**属性翻译**：`placeholder` / `title` / `aria-label` / `alt`
+- 词典匹配改为「全局词典 + 页面词典覆盖」，避免官方改路由后整片失效
+- 精确匹配走 Map（O(1)），正则单独一层；翻译过的条目不再被移除，重复出现的词也能翻
+- MutationObserver 改为按帧批量处理，`,` `attributeFilter` 只监听需要翻译的属性
+- 新增开关（右下角圆点 / `Alt+Shift+Z`）、关闭时**完整还原英文**、`Alt+Shift+R` 重翻
+- 新增 `window.__screepsZhPack` 调试接口：`stats()` / `report()` / `refresh()` / `disable()`
+- 黑名单改为选择器集合（代码、控制台、内存、聊天、用户名、`pre` / `code`、contenteditable）
+
+### 词典
+
+- 保留 v1 的 800+ 条译法（`src/pages/`），术语与社区文档保持一致
+- 新增 400+ 条，覆盖 2021 年后的新界面：赛季总览、竞技场、生存、Power 时代、Pixel 化商店、新市场、账号运行时代、新排行榜说明、校验提示等
+- 模板文案覆盖 97.7%（385 条中剩 9 条，多为 `&times;` 这类符号）、属性提示 22/22、app2 bundle 文案 86.3%
+
+### 工程
+
+- 构建从 rollup 2 + TS 4.0 换成 esbuild + TS 5，构建时间 20ms 级
+- 测试改为 vitest + jsdom，**直接跑构建产物**（10 个用例：文本/属性/正则/黑名单/动态插入/还原/重复注入）
+- 新增离线覆盖率工具：`dev/extract-templates.mjs`、`dev/export-dict.mjs`、`dev/coverage.mjs`、`dev/check-templates.mjs`
+- 新增 `dev/serve.mjs`，带 CORS 的本地静态服务器，方便在浏览器里注入调试
+- 产物同时输出 `dist/screeps-chinese-pack.user.js` 和 `dist/main.js`（兼容旧发布仓库）
+
+## 1.3 — 2021-04-14
+
+HoPGoldy/screeps-chinese-pack 的最后一个版本。

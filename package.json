@@ -1,49 +1,43 @@
 {
   "name": "screeps-chinese-pack",
-  "version": "1.0.0",
-  "description": "用于汉化 screeps.com 网站的油猴脚本",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Screeps 网页客户端简体中文汉化脚本（油猴脚本 / 支持 Tampermonkey、Violentmonkey）",
+  "type": "module",
+  "private": true,
   "scripts": {
-    "start": "rollup -cw",
-    "lint": "eslint \"src/**\"",
-    "build": "rollup -c",
-    "test": "jest",
-    "test-c": "jest --coverage",
-    "coveralls": "coveralls < coverage/lcov.info"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/HoPGoldy/screeps-chinese-pack.git"
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "report": "node dev/coverage.mjs"
   },
   "keywords": [
     "screeps",
-    "chinese"
+    "chinese",
+    "userscript",
+    "tampermonkey",
+    "localization"
   ],
-  "author": "hopgoldy",
+  "author": "gongfuture",
+  "contributors": [
+    "HoPGoldy <https://github.com/HoPGoldy>",
+    "screeps-cn <https://github.com/screeps-cn>"
+  ],
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/HoPGoldy/screeps-chinese-pack/issues"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gongfuture/screeps-chinese-pack.git"
   },
-  "homepage": "https://github.com/HoPGoldy/screeps-chinese-pack#readme",
-  "eslintIgnore": [
-    "dist/**"
-  ],
+  "homepage": "https://github.com/gongfuture/screeps-chinese-pack#readme",
+  "bugs": {
+    "url": "https://github.com/gongfuture/screeps-chinese-pack/issues"
+  },
   "devDependencies": {
-    "@types/jest": "^26.0.20",
-    "@types/node": "^14.11.10",
-    "@typescript-eslint/eslint-plugin": "^4.6.1",
-    "@typescript-eslint/parser": "^4.6.1",
-    "coveralls": "^3.1.0",
-    "cross-env": "^7.0.3",
-    "eslint": "^7.12.1",
-    "eslint-config-airbnb-base": "^14.2.0",
-    "eslint-plugin-import": "^2.22.1",
-    "jest": "^26.6.3",
-    "rollup": "^2.32.0",
-    "rollup-plugin-clear": "^2.0.7",
-    "rollup-plugin-eslint": "^7.0.0",
-    "rollup-plugin-typescript2": "^0.28.0",
-    "ts-jest": "^26.5.2",
-    "typescript": "^4.0.3"
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.25.0",
+    "jsdom": "^31.2.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
   }
 }
