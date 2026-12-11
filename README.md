@@ -43,6 +43,8 @@ https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack/main/dist/scre
 3. 打开或刷新 https://screeps.com/a/ ，右下角出现一个绿色的「中」字小圆点就是生效了。
 
 > 更新：Tampermonkey 默认每 24 小时检查一次脚本更新；也可以右键油猴图标 →「检查脚本更新」。
+>
+> 还没推到 GitHub 时也可以本地装：把 `dist/screeps-chinese-pack.user.js` 直接拖进浏览器窗口，Tampermonkey 会弹出安装页。
 
 ### 方式二：手动粘贴
 
