@@ -1,5 +1,5 @@
 import { TRANSLATE_ATTRS } from '../config'
-import { runSelectorRules, translateElementAttrs, translateSubtree } from './engine'
+import { pruneOriginals, runSelectorRules, translateElementAttrs, translateSubtree } from './engine'
 import { loadForHash } from './store'
 
 /** 待处理节点 */
@@ -8,6 +8,8 @@ let scheduled = false
 let observer: MutationObserver | null = null
 /** 全量重扫回调（页面切路由时用） */
 let onFullRescan: (() => void) | null = null
+/** 批次数，用来定期做点清理 */
+let batches = 0
 
 /** 把节点排进队列，等下一帧统一处理 */
 export const schedule = function (node?: Node): void {
@@ -39,6 +41,10 @@ export const flush = function (): void {
     }
     pending.clear()
     runSelectorRules()
+
+    // 每 200 批清理一次脱离文档的节点
+    batches += 1
+    if (batches % 200 === 0) pruneOriginals()
 }
 
 /** 收集 MutationRecord 里值得处理的节点 */

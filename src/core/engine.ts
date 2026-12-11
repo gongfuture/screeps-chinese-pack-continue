@@ -267,3 +267,17 @@ export const isTranslatable = function (text: string): boolean {
 }
 
 export const getSelectorCacheSize = () => selectorCache.size
+
+/**
+ * 清理已经被移除的节点，避免长时间挂机时 originals 无限增长
+ */
+export const pruneOriginals = function (): number {
+    let removed = 0
+    for (const node of originals.keys()) {
+        if (!node.isConnected) {
+            originals.delete(node)
+            removed += 1
+        }
+    }
+    return removed
+}

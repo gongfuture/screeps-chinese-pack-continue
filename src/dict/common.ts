@@ -234,7 +234,17 @@ const content: PageContent = {
         { 'en-US': 'You have exceeded shard CPU limit', 'zh-CN': '你已超过该位面的 CPU 上限' },
         { 'en-US': 'Free Themes', 'zh-CN': '免费主题' },
         { 'en-US': 'Item Shop', 'zh-CN': '物品商店' },
-        { 'en-US': 'Just getting started?', 'zh-CN': '刚上手？' }
+        { 'en-US': 'Just getting started?', 'zh-CN': '刚上手？' },
+        { 'en-US': 'cancel', 'zh-CN': '取消' },
+        { 'en-US': '🚧 Under Development', 'zh-CN': '🚧 开发中' },
+        {
+            'en-US': '— there’s no Memory, since you can store direct references to objects across ticks.',
+            'zh-CN': '—— 这里没有 Memory，因为你可以跨 tick 直接保存对象引用。'
+        },
+        {
+            'en-US': 'It is another title in the same franchise that brings the familiar “script your creeps”',
+            'zh-CN': '这是同一系列的另一款作品，带来了熟悉的「用代码指挥 creep」体验'
+        }
     ]
 }
 
