@@ -16,7 +16,12 @@ export const schedule = function (node?: Node): void {
     if (node) pending.add(node)
     if (scheduled) return
     scheduled = true
-    requestAnimationFrame(flush)
+    // 后台标签页没有 requestAnimationFrame，退回定时器，否则会一直不翻
+    if (document.hidden) {
+        window.setTimeout(flush, 50)
+    } else {
+        requestAnimationFrame(flush)
+    }
 }
 
 /** 立即处理队列 */
@@ -73,10 +78,7 @@ export const startObserver = function (rescan: () => void): void {
 
     observer = new MutationObserver((records) => {
         collect(records)
-        if (!scheduled) {
-            scheduled = true
-            requestAnimationFrame(flush)
-        }
+        if (!scheduled) schedule()
     })
 
     observer.observe(document.body, {

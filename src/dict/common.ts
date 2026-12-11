@@ -86,8 +86,8 @@ const content: PageContent = {
         { 'en-US': 'tick', 'zh-CN': '每 tick' },
         { 'en-US': 'Energy', 'zh-CN': '能量' },
         { 'en-US': 'harvested', 'zh-CN': '采集' },
-        { 'en-US': 'on construct', 'zh-CN': '建造' },
-        { 'en-US': 'on creeps', 'zh-CN': 'creep' },
+        { 'en-US': 'on construct', 'zh-CN': '· 建造' },
+        { 'en-US': 'on creeps', 'zh-CN': '· creep' },
         { 'en-US': 'Creeps', 'zh-CN': 'Creep' },
         { 'en-US': 'produced', 'zh-CN': '生产' },
         { 'en-US': 'lost', 'zh-CN': '损失' },
@@ -207,6 +207,40 @@ const content: PageContent = {
             'en-US': /^Less than a day$/,
             'zh-CN': '不到一天'
         },
+        {
+            'en-US': /^in (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,
+            'zh-CN': (text: string) => {
+                const months: MultipleMap = {
+                    January: '1 月',
+                    February: '2 月',
+                    March: '3 月',
+                    April: '4 月',
+                    May: '5 月',
+                    June: '6 月',
+                    July: '7 月',
+                    August: '8 月',
+                    September: '9 月',
+                    October: '10 月',
+                    November: '11 月',
+                    December: '12 月'
+                }
+                return text.replace(
+                    /^in ([A-Z][a-z]+) (\d{4})$/,
+                    (_all, month: string, year: string) => `${year} 年 ${months[month] ?? month}`
+                )
+            }
+        },
+        {
+            'en-US': /^on shard(\d+)$/,
+            'zh-CN': (text: string) => text.replace(/^on shard(\d+)$/, '（位面 $1）')
+        },
+        {
+            'en-US': /^shard(\d+) \/ room ([EW]\d+[NS]\d+)$/,
+            'zh-CN': (text: string) => text.replace(/^shard(\d+) \/ room ([EW]\d+[NS]\d+)$/, '位面 $1 / 房间 $2')
+        },
+        { 'en-US': 'Unlock CPU', 'zh-CN': '解锁 CPU' },
+        { 'en-US': 'Switch to', 'zh-CN': '切换到' },
+        { 'en-US': 'new!', 'zh-CN': '新!' },
 
         // ---------------------------------------------------------------- 输入框 / 按钮的提示文案（属性）
         { 'en-US': 'Hide/show (Alt+Enter)', 'zh-CN': '显示/隐藏（Alt+Enter）' },

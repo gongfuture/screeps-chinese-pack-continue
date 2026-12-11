@@ -106,15 +106,15 @@ const content: PageContent = {
             'reuse': true
         },
         // RoomObject 面板
-        { 'en-US': 'Position:', 'zh-CN': '位置 position:', 'reuse': true },
-        { 'en-US': 'Hits:', 'zh-CN': '生命值 hits:', 'reuse': true },
-        { 'en-US': 'Owner:', 'zh-CN': '所有者 owner:', 'reuse': true },
-        { 'en-US': 'Energy:', 'zh-CN': '能量 energy:', 'reuse': true },
-        { 'en-US': 'Cooldown:', 'zh-CN': '冷却 cooldown:', 'reuse': true },
-        { 'en-US': 'Decay in:', 'zh-CN': '老化 decay:', 'reuse': true },
-        { 'en-US': 'Public:', 'zh-CN': '开放 public:', 'reuse': true },
-        { 'en-US': 'Name:', 'zh-CN': '名称 name:', 'reuse': true },
-        { 'en-US': 'Fatigue:', 'zh-CN': '疲劳 fatigue:', 'reuse': true },
+        { 'en-US': 'Position:', 'zh-CN': '位置：', 'reuse': true },
+        { 'en-US': 'Hits:', 'zh-CN': '生命值：', 'reuse': true },
+        { 'en-US': 'Owner:', 'zh-CN': '所有者：', 'reuse': true },
+        { 'en-US': 'Energy:', 'zh-CN': '能量：', 'reuse': true },
+        { 'en-US': 'Cooldown:', 'zh-CN': '冷却：', 'reuse': true },
+        { 'en-US': 'Decay in:', 'zh-CN': '老化倒计时：', 'reuse': true },
+        { 'en-US': 'Public:', 'zh-CN': '公开：', 'reuse': true },
+        { 'en-US': 'Name:', 'zh-CN': '名称：', 'reuse': true },
+        { 'en-US': 'Fatigue:', 'zh-CN': '疲劳：', 'reuse': true },
         { 'en-US': 'Time to live:', 'zh-CN': '剩余存活时间:', 'reuse': true },
         { 'en-US': 'Make public', 'zh-CN': '设为开放', 'reuse': true },
         { 'en-US': 'Make non-public', 'zh-CN': '设为非开放', 'reuse': true },
@@ -122,18 +122,18 @@ const content: PageContent = {
         { 'en-US': 'Destroy this structure', 'zh-CN': '摧毁该建筑', 'reuse': true },
         { 'en-US': 'Click again to confirm', 'zh-CN': '再次点击以确认', 'reuse': true },
 
-        { 'en-US': 'Mineral:', 'zh-CN': '矿藏 mineral:', 'reuse': true },
-        { 'en-US': 'Density:', 'zh-CN': '丰度 density:', 'reuse': true },
-        { 'en-US': 'Amount:', 'zh-CN': '余量 amount:', 'reuse': true },
+        { 'en-US': 'Mineral:', 'zh-CN': '矿物：', 'reuse': true },
+        { 'en-US': 'Density:', 'zh-CN': '密度：', 'reuse': true },
+        { 'en-US': 'Amount:', 'zh-CN': '数量：', 'reuse': true },
         { 'en-US': 'Regeneration in:', 'zh-CN': '重新生成于:', 'reuse': true },
         { 'en-US': 'Learn more', 'zh-CN': '了解更多', 'reuse': true },
         { 'en-US': 'Build an extractor here to mine this mineral deposit.', 'zh-CN': '在此处建筑一个 extractor 以采集该矿藏。', 'reuse': true },
-        { 'en-US': 'Amount:', 'zh-CN': '余量 amount:', 'reuse': true },
+        { 'en-US': 'Amount:', 'zh-CN': '数量：', 'reuse': true },
 
-        { 'en-US': 'Level:', 'zh-CN': '等级 level:', 'reuse': true },
+        { 'en-US': 'Level:', 'zh-CN': '等级：', 'reuse': true },
         { 'en-US': 'Safe modes available:', 'zh-CN': '剩余安全模式:', 'reuse': true },
         { 'en-US': 'Downgrade in:', 'zh-CN': '降级时间:', 'reuse': true },
-        { 'en-US': 'Power enabled:', 'zh-CN': '是否启用 Power:', 'reuse': true },
+        { 'en-US': 'Power enabled:', 'zh-CN': 'Power 已启用：', 'reuse': true },
         { 'en-US': 'Activate safe mode', 'zh-CN': '激活安全模式', 'reuse': true },
         { 'en-US': 'This action will consume 1 available safe mode activation. Proceed?', 'zh-CN': '这将会消耗掉一次安全模式激活次数，确定继续？', 'reuse': true },
         { 'en-US': 'Unclaim', 'zh-CN': '取消占领', 'reuse': true },
@@ -265,7 +265,7 @@ const content: PageContent = {
 
         // 特殊建筑面板
         // portal
-        { 'en-US': 'Destination:', 'zh-CN': '目的地 destination:', 'reuse': true },
+        { 'en-US': 'Destination:', 'zh-CN': '目的地：', 'reuse': true },
 
         // controller
         { 'en-US': 'Reserved:', 'zh-CN': '预定:', 'reuse': true },
@@ -285,7 +285,7 @@ const content: PageContent = {
         { 'en-US': 'Spawning in:', 'zh-CN': '下一次生成单位:', 'reuse': true },
 
         // deposite
-        { 'en-US': 'Deposit:', 'zh-CN': '沉积物 Deposit:', 'reuse': true },
+        { 'en-US': 'Deposit:', 'zh-CN': '沉积物：', 'reuse': true },
         { 'en-US': 'Last cooldown:', 'zh-CN': '上一次采集冷却:', 'reuse': true },
 
         // powerbank
@@ -306,8 +306,8 @@ const content: PageContent = {
         { 'en-US': 'Change position', 'zh-CN': '修改位置', 'reuse': true },
         { 'en-US': 'Change color', 'zh-CN': '修改颜色', 'reuse': true },
         { 'en-US': 'Remove flag', 'zh-CN': '移除旗帜', 'reuse': true },
-        { 'en-US': 'Color:', 'zh-CN': '主要颜色 color:', 'reuse': true },
-        { 'en-US': 'Secondary color:', 'zh-CN': '次要颜色 secondaryColor:', 'reuse': true },
+        { 'en-US': 'Color:', 'zh-CN': '颜色：', 'reuse': true },
+        { 'en-US': 'Secondary color:', 'zh-CN': '次要颜色：', 'reuse': true },
         {
             'en-US': 'Flag with the same name already exists and will be overwritten!',
             'zh-CN': '相同名称的旗帜已存在，继续创建将覆盖原旗帜！',

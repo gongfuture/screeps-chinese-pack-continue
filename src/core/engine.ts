@@ -61,7 +61,9 @@ export const translateText = function (node: Text): boolean {
     if (typeof rule.zh === 'string') {
         result = rule.zh
     } else if (typeof rule.zh === 'function') {
-        const ret = (rule.zh as (arg: any) => any)(raw)
+        // 注意：回调拿到的是规范化后的文本（首尾空白已去掉、连续空白已折叠），
+        // 这样正则规则不用再自己处理包裹文本的换行；首尾空白稍后原样补回去
+        const ret = (rule.zh as (arg: any) => any)(key)
         if (typeof ret === 'string') result = ret
     }
     if (!result) return false

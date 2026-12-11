@@ -44,7 +44,7 @@ const content: PageContent = {
 
         { 'en-US': 'Global Control Level', 'zh-CN': '全局控制等级' },
         { 'en-US': 'Global Power Level', 'zh-CN': '全局超能等级' },
-        { 'en-US': 'Manage Power Creeps', 'zh-CN': '管理 power creep' },
+        { 'en-US': 'Manage Power Creeps', 'zh-CN': '管理 Power Creep' },
         { 'en-US': 'Stats Period', 'zh-CN': '统计时长', 'reuse': true },
 
         { 'en-US': /Graph(:|)/, 'zh-CN': '图表', 'reuse': true },

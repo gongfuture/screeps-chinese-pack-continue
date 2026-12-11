@@ -151,8 +151,12 @@ const report = (): Record<string, string> => {
         acceptNode(node: Node) {
             const value = (node as Text).data
             if (!value || !/[A-Za-z]{2}/.test(value)) return NodeFilter.FILTER_REJECT
+            // 已经带上中文的就不用报了
+            if (/[\u4e00-\u9fa5]/.test(value)) return NodeFilter.FILTER_REJECT
             const parent = node.parentElement
             if (!parent) return NodeFilter.FILTER_REJECT
+            if (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(parent.tagName)) return NodeFilter.FILTER_REJECT
+            if (parent.closest('style,script,svg')) return NodeFilter.FILTER_REJECT
             if (parent.closest(`[${IGNORE_ATTR}],#zh-pack-chip,#zh-pack-toast`)) return NodeFilter.FILTER_REJECT
             const style = getComputedStyle(parent)
             if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {

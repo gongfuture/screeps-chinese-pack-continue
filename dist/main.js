@@ -195,7 +195,7 @@
     if (typeof rule.zh === "string") {
       result = rule.zh;
     } else if (typeof rule.zh === "function") {
-      const ret = rule.zh(raw);
+      const ret = rule.zh(key);
       if (typeof ret === "string") result = ret;
     }
     if (!result) return false;
@@ -375,7 +375,11 @@
     if (node) pending.add(node);
     if (scheduled) return;
     scheduled = true;
-    requestAnimationFrame(flush);
+    if (document.hidden) {
+      window.setTimeout(flush, 50);
+    } else {
+      requestAnimationFrame(flush);
+    }
   };
   var flush = function() {
     scheduled = false;
@@ -417,10 +421,7 @@
     if (observer) return;
     observer = new MutationObserver((records) => {
       collect2(records);
-      if (!scheduled) {
-        scheduled = true;
-        requestAnimationFrame(flush);
-      }
+      if (!scheduled) schedule();
     });
     observer.observe(document.body, {
       childList: true,
@@ -469,7 +470,7 @@
       { "en-US": "Overview", "zh-CN": "总览" },
       { "en-US": "Global Control Level", "zh-CN": "全局控制等级" },
       { "en-US": "Global Power Level", "zh-CN": "全局超能等级" },
-      { "en-US": "Manage Power Creeps", "zh-CN": "管理 power creep" },
+      { "en-US": "Manage Power Creeps", "zh-CN": "管理 Power Creep" },
       { "en-US": "Stats Period", "zh-CN": "统计时长", "reuse": true },
       { "en-US": /Graph(:|)/, "zh-CN": "图表", "reuse": true },
       { "en-US": "Owner:", "zh-CN": "所有者:" },
@@ -796,32 +797,32 @@
         "reuse": true
       },
       // RoomObject 面板
-      { "en-US": "Position:", "zh-CN": "位置 position:", "reuse": true },
-      { "en-US": "Hits:", "zh-CN": "生命值 hits:", "reuse": true },
-      { "en-US": "Owner:", "zh-CN": "所有者 owner:", "reuse": true },
-      { "en-US": "Energy:", "zh-CN": "能量 energy:", "reuse": true },
-      { "en-US": "Cooldown:", "zh-CN": "冷却 cooldown:", "reuse": true },
-      { "en-US": "Decay in:", "zh-CN": "老化 decay:", "reuse": true },
-      { "en-US": "Public:", "zh-CN": "开放 public:", "reuse": true },
-      { "en-US": "Name:", "zh-CN": "名称 name:", "reuse": true },
-      { "en-US": "Fatigue:", "zh-CN": "疲劳 fatigue:", "reuse": true },
+      { "en-US": "Position:", "zh-CN": "位置：", "reuse": true },
+      { "en-US": "Hits:", "zh-CN": "生命值：", "reuse": true },
+      { "en-US": "Owner:", "zh-CN": "所有者：", "reuse": true },
+      { "en-US": "Energy:", "zh-CN": "能量：", "reuse": true },
+      { "en-US": "Cooldown:", "zh-CN": "冷却：", "reuse": true },
+      { "en-US": "Decay in:", "zh-CN": "老化倒计时：", "reuse": true },
+      { "en-US": "Public:", "zh-CN": "公开：", "reuse": true },
+      { "en-US": "Name:", "zh-CN": "名称：", "reuse": true },
+      { "en-US": "Fatigue:", "zh-CN": "疲劳：", "reuse": true },
       { "en-US": "Time to live:", "zh-CN": "剩余存活时间:", "reuse": true },
       { "en-US": "Make public", "zh-CN": "设为开放", "reuse": true },
       { "en-US": "Make non-public", "zh-CN": "设为非开放", "reuse": true },
       { "en-US": "Notify me when attacked", "zh-CN": "被攻击时通知我", "reuse": true },
       { "en-US": "Destroy this structure", "zh-CN": "摧毁该建筑", "reuse": true },
       { "en-US": "Click again to confirm", "zh-CN": "再次点击以确认", "reuse": true },
-      { "en-US": "Mineral:", "zh-CN": "矿藏 mineral:", "reuse": true },
-      { "en-US": "Density:", "zh-CN": "丰度 density:", "reuse": true },
-      { "en-US": "Amount:", "zh-CN": "余量 amount:", "reuse": true },
+      { "en-US": "Mineral:", "zh-CN": "矿物：", "reuse": true },
+      { "en-US": "Density:", "zh-CN": "密度：", "reuse": true },
+      { "en-US": "Amount:", "zh-CN": "数量：", "reuse": true },
       { "en-US": "Regeneration in:", "zh-CN": "重新生成于:", "reuse": true },
       { "en-US": "Learn more", "zh-CN": "了解更多", "reuse": true },
       { "en-US": "Build an extractor here to mine this mineral deposit.", "zh-CN": "在此处建筑一个 extractor 以采集该矿藏。", "reuse": true },
-      { "en-US": "Amount:", "zh-CN": "余量 amount:", "reuse": true },
-      { "en-US": "Level:", "zh-CN": "等级 level:", "reuse": true },
+      { "en-US": "Amount:", "zh-CN": "数量：", "reuse": true },
+      { "en-US": "Level:", "zh-CN": "等级：", "reuse": true },
       { "en-US": "Safe modes available:", "zh-CN": "剩余安全模式:", "reuse": true },
       { "en-US": "Downgrade in:", "zh-CN": "降级时间:", "reuse": true },
-      { "en-US": "Power enabled:", "zh-CN": "是否启用 Power:", "reuse": true },
+      { "en-US": "Power enabled:", "zh-CN": "Power 已启用：", "reuse": true },
       { "en-US": "Activate safe mode", "zh-CN": "激活安全模式", "reuse": true },
       { "en-US": "This action will consume 1 available safe mode activation. Proceed?", "zh-CN": "这将会消耗掉一次安全模式激活次数，确定继续？", "reuse": true },
       { "en-US": "Unclaim", "zh-CN": "取消占领", "reuse": true },
@@ -946,7 +947,7 @@
       },
       // 特殊建筑面板
       // portal
-      { "en-US": "Destination:", "zh-CN": "目的地 destination:", "reuse": true },
+      { "en-US": "Destination:", "zh-CN": "目的地：", "reuse": true },
       // controller
       { "en-US": "Reserved:", "zh-CN": "预定:", "reuse": true },
       // invader core
@@ -961,7 +962,7 @@
       // source keeper lair
       { "en-US": "Spawning in:", "zh-CN": "下一次生成单位:", "reuse": true },
       // deposite
-      { "en-US": "Deposit:", "zh-CN": "沉积物 Deposit:", "reuse": true },
+      { "en-US": "Deposit:", "zh-CN": "沉积物：", "reuse": true },
       { "en-US": "Last cooldown:", "zh-CN": "上一次采集冷却:", "reuse": true },
       // powerbank
       { "en-US": "Power:", "zh-CN": "Power 容量:", "reuse": true },
@@ -979,8 +980,8 @@
       { "en-US": "Change position", "zh-CN": "修改位置", "reuse": true },
       { "en-US": "Change color", "zh-CN": "修改颜色", "reuse": true },
       { "en-US": "Remove flag", "zh-CN": "移除旗帜", "reuse": true },
-      { "en-US": "Color:", "zh-CN": "主要颜色 color:", "reuse": true },
-      { "en-US": "Secondary color:", "zh-CN": "次要颜色 secondaryColor:", "reuse": true },
+      { "en-US": "Color:", "zh-CN": "颜色：", "reuse": true },
+      { "en-US": "Secondary color:", "zh-CN": "次要颜色：", "reuse": true },
       {
         "en-US": "Flag with the same name already exists and will be overwritten!",
         "zh-CN": "相同名称的旗帜已存在，继续创建将覆盖原旗帜！",
@@ -2753,7 +2754,6 @@
     room_default,
     roomSim_default,
     power_default,
-    room_default,
     ...market_default,
     profile_default,
     rank_default,
@@ -2846,8 +2846,8 @@
       { "en-US": "tick", "zh-CN": "每 tick" },
       { "en-US": "Energy", "zh-CN": "能量" },
       { "en-US": "harvested", "zh-CN": "采集" },
-      { "en-US": "on construct", "zh-CN": "建造" },
-      { "en-US": "on creeps", "zh-CN": "creep" },
+      { "en-US": "on construct", "zh-CN": "· 建造" },
+      { "en-US": "on creeps", "zh-CN": "· creep" },
       { "en-US": "Creeps", "zh-CN": "Creep" },
       { "en-US": "produced", "zh-CN": "生产" },
       { "en-US": "lost", "zh-CN": "损失" },
@@ -2958,6 +2958,43 @@
         "en-US": /^Less than a day$/,
         "zh-CN": "不到一天"
       },
+      {
+        "en-US": /^in (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,
+        "zh-CN": (text) => {
+          const months = {
+            January: "1 月",
+            February: "2 月",
+            March: "3 月",
+            April: "4 月",
+            May: "5 月",
+            June: "6 月",
+            July: "7 月",
+            August: "8 月",
+            September: "9 月",
+            October: "10 月",
+            November: "11 月",
+            December: "12 月"
+          };
+          return text.replace(
+            /^in ([A-Z][a-z]+) (\d{4})$/,
+            (_all, month, year) => {
+              var _a2;
+              return `${year} 年 ${(_a2 = months[month]) != null ? _a2 : month}`;
+            }
+          );
+        }
+      },
+      {
+        "en-US": /^on shard(\d+)$/,
+        "zh-CN": (text) => text.replace(/^on shard(\d+)$/, "（位面 $1）")
+      },
+      {
+        "en-US": /^shard(\d+) \/ room ([EW]\d+[NS]\d+)$/,
+        "zh-CN": (text) => text.replace(/^shard(\d+) \/ room ([EW]\d+[NS]\d+)$/, "位面 $1 / 房间 $2")
+      },
+      { "en-US": "Unlock CPU", "zh-CN": "解锁 CPU" },
+      { "en-US": "Switch to", "zh-CN": "切换到" },
+      { "en-US": "new!", "zh-CN": "新!" },
       // ---------------------------------------------------------------- 输入框 / 按钮的提示文案（属性）
       { "en-US": "Hide/show (Alt+Enter)", "zh-CN": "显示/隐藏（Alt+Enter）" },
       { "en-US": "New window", "zh-CN": "新窗口" },
@@ -3527,8 +3564,11 @@
       acceptNode(node2) {
         const value = node2.data;
         if (!value || !/[A-Za-z]{2}/.test(value)) return NodeFilter.FILTER_REJECT;
+        if (/[\u4e00-\u9fa5]/.test(value)) return NodeFilter.FILTER_REJECT;
         const parent = node2.parentElement;
         if (!parent) return NodeFilter.FILTER_REJECT;
+        if (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
+        if (parent.closest("style,script,svg")) return NodeFilter.FILTER_REJECT;
         if (parent.closest(`[${IGNORE_ATTR}],#zh-pack-chip,#zh-pack-toast`)) return NodeFilter.FILTER_REJECT;
         const style2 = getComputedStyle(parent);
         if (style2.display === "none" || style2.visibility === "hidden" || style2.opacity === "0") {
