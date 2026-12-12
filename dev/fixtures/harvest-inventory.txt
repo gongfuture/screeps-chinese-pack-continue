@@ -1,0 +1,19 @@
+This section contains ephemeral resources that are stored directly in your account.
+Pixelization progress
+How to get pixels?
+You need
+to pixelize one decoration.
+Restrict by theme
+All
+Select all
+Unselect (0)
+Convert to pixels
+Steam inventory
+Steam Community Market
+Drag to Transfer to Steam
+Dragged decorations will be deactivated.
+Get 0 item for
+Get
+You have no decorations yet
+and pixelize your first decoration!
+Drag to take from Steam

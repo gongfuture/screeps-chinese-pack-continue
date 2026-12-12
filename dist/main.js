@@ -2,7 +2,7 @@
 // @name         screeps-chinese-pack
 // @name:zh-CN   Screeps 汉化
 // @namespace    https://github.com/gongfuture/screeps-chinese-pack
-// @version      2.0.1
+// @version      2.0.3
 // @description  Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @description:zh-CN Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @author       gongfuture
@@ -17,7 +17,7 @@
 "use strict";
 (() => {
   // src/config.ts
-  var VERSION = false ? "dev" : "2.0.1";
+  var VERSION = false ? "dev" : "2.0.3";
   var STORAGE_KEY = "screeps-zh-pack:enabled";
   var DOCUMENT_CN = "https://screeps-cn.gitee.io";
   var BLACKLIST_SELECTOR = [
@@ -3564,8 +3564,153 @@
   };
   var account_extra_default = content36;
 
+  // src/dict/resources.ts
+  var ELEMENT = {
+    Hydrogen: "氢",
+    Oxygen: "氧",
+    Utrium: "乌特里姆",
+    Lemergium: "勒默基姆",
+    Keanium: "基尼姆",
+    Zynthium: "锌锡姆",
+    Catalyst: "催化剂",
+    Ghodium: "戈迪姆"
+  };
+  var SUFFIX = {
+    Hydride: "氢化物",
+    Acid: "酸",
+    Oxide: "氧化物",
+    Alkalide: "碱化物"
+  };
+  var content37 = {
+    hashs: ["#!/"],
+    content: [
+      // ---------------------------------------------------------------- 一级矿物
+      { "en-US": "Hydrogen", "zh-CN": "氢" },
+      { "en-US": "Oxygen", "zh-CN": "氧" },
+      { "en-US": "Utrium", "zh-CN": "乌特里姆" },
+      { "en-US": "Lemergium", "zh-CN": "勒默基姆" },
+      { "en-US": "Keanium", "zh-CN": "基尼姆" },
+      { "en-US": "Zynthium", "zh-CN": "锌锡姆" },
+      { "en-US": "Catalyst", "zh-CN": "催化剂" },
+      { "en-US": "Ghodium", "zh-CN": "戈迪姆" },
+      { "en-US": "Ops", "zh-CN": "ops" },
+      // ---------------------------------------------------------------- 矿物锭
+      {
+        "en-US": /^(Utrium|Lemergium|Keanium|Zynthium) bar$/,
+        "zh-CN": (text) => {
+          var _a2;
+          const m = /^(\w+) bar$/.exec(text);
+          return m ? `${(_a2 = ELEMENT[m[1]]) != null ? _a2 : m[1]}锭` : text;
+        }
+      },
+      // ---------------------------------------------------------------- 化合物：氢化物 / 酸 / 氧化物 / 碱化物
+      {
+        "en-US": /^(Utrium|Lemergium|Keanium|Zynthium|Ghodium) (Hydride|Acid|Oxide|Alkalide)$/,
+        "zh-CN": (text) => {
+          var _a2, _b;
+          const m = /^(\w+) (\w+)$/.exec(text);
+          if (!m) return text;
+          return `${(_a2 = ELEMENT[m[1]]) != null ? _a2 : m[1]}${(_b = SUFFIX[m[2]]) != null ? _b : m[2]}`;
+        }
+      },
+      {
+        "en-US": /^Catalyzed (Utrium|Lemergium|Keanium|Zynthium|Ghodium) (Acid|Alkalide)$/,
+        "zh-CN": (text) => {
+          var _a2, _b;
+          const m = /^Catalyzed (\w+) (\w+)$/.exec(text);
+          if (!m) return text;
+          return `催化${(_a2 = ELEMENT[m[1]]) != null ? _a2 : m[1]}${(_b = SUFFIX[m[2]]) != null ? _b : m[2]}`;
+        }
+      },
+      // ---------------------------------------------------------------- 特殊化合物
+      { "en-US": "Hydroxide", "zh-CN": "氢氧化物" },
+      { "en-US": "Zynthium Keanite", "zh-CN": "锌锡姆基尼特" },
+      { "en-US": "Utrium Lemergite", "zh-CN": "乌特里姆勒默基特" },
+      { "en-US": "Ghodium melt", "zh-CN": "戈迪姆熔液" },
+      // ---------------------------------------------------------------- 工厂商品
+      { "en-US": "Metal", "zh-CN": "金属" },
+      { "en-US": "Biomass", "zh-CN": "生物质" },
+      { "en-US": "Silicon", "zh-CN": "硅" },
+      { "en-US": "Mist", "zh-CN": "雾" },
+      { "en-US": "Purifier", "zh-CN": "净化剂" },
+      { "en-US": "Battery", "zh-CN": "电池" },
+      { "en-US": "Oxidant", "zh-CN": "氧化剂" },
+      { "en-US": "Reductant", "zh-CN": "还原剂" },
+      { "en-US": "Composite", "zh-CN": "复合材料" },
+      { "en-US": "Crystal", "zh-CN": "晶体" },
+      { "en-US": "Liquid", "zh-CN": "液体" },
+      { "en-US": "Alloy", "zh-CN": "合金" },
+      { "en-US": "Tube", "zh-CN": "管材" },
+      { "en-US": "Fixtures", "zh-CN": "夹具" },
+      { "en-US": "Frame", "zh-CN": "框架" },
+      { "en-US": "Hydraulics", "zh-CN": "液压件" },
+      { "en-US": "Machine", "zh-CN": "机械" },
+      { "en-US": "Cell", "zh-CN": "细胞" },
+      { "en-US": "Phlegm", "zh-CN": "粘液" },
+      { "en-US": "Tissue", "zh-CN": "组织" },
+      { "en-US": "Muscle", "zh-CN": "肌肉" },
+      { "en-US": "Organoid", "zh-CN": "类器官" },
+      { "en-US": "Organism", "zh-CN": "生物体" },
+      { "en-US": "Wire", "zh-CN": "导线" },
+      { "en-US": "Switch", "zh-CN": "开关" },
+      { "en-US": "Transistor", "zh-CN": "晶体管" },
+      { "en-US": "Microchip", "zh-CN": "微型芯片" },
+      { "en-US": "Circuit", "zh-CN": "电路" },
+      { "en-US": "Device", "zh-CN": "装置" },
+      { "en-US": "Condensate", "zh-CN": "冷凝液" },
+      { "en-US": "Concentrate", "zh-CN": "浓缩液" },
+      { "en-US": "Extract", "zh-CN": "提取液" },
+      { "en-US": "Spirit", "zh-CN": "精魂" },
+      { "en-US": "Emanation", "zh-CN": "散发物" },
+      { "en-US": "Essence", "zh-CN": "精华" },
+      // ---------------------------------------------------------------- 数值单位 / 表头
+      { "en-US": "Cr", "zh-CN": "点数" },
+      {
+        "en-US": /^shard(\d+)$/,
+        "zh-CN": (text) => text.replace(/^shard(\d+)$/, "位面 $1")
+      }
+    ]
+  };
+  var resources_default = content37;
+
+  // src/dict/inventory-extra.ts
+  var content38 = {
+    hashs: ["#!/"],
+    content: [
+      { "en-US": "This section contains ephemeral resources that are stored directly in your account.", "zh-CN": "这里显示的是直接存在你账号里的临时资源。" },
+      { "en-US": "Pixelization progress", "zh-CN": "像素化进度" },
+      { "en-US": "How to get pixels?", "zh-CN": "怎么获得像素？" },
+      { "en-US": "You need", "zh-CN": "你需要" },
+      { "en-US": "to pixelize one decoration.", "zh-CN": "才能像素化一个装饰。" },
+      { "en-US": "Restrict by theme", "zh-CN": "按主题筛选" },
+      { "en-US": "All", "zh-CN": "全部" },
+      { "en-US": "Select all", "zh-CN": "全选" },
+      { "en-US": "Convert to pixels", "zh-CN": "转换为像素" },
+      { "en-US": "Steam inventory", "zh-CN": "Steam 库存" },
+      { "en-US": "Steam Community Market", "zh-CN": "Steam 社区市场" },
+      { "en-US": "Drag to Transfer to Steam", "zh-CN": "拖拽以转移到 Steam" },
+      { "en-US": "Dragged decorations will be deactivated.", "zh-CN": "拖拽过去的装饰会被停用。" },
+      { "en-US": "Drag to take from Steam", "zh-CN": "拖拽以从 Steam 获取" },
+      { "en-US": "You have no decorations yet", "zh-CN": "你还没有装饰" },
+      { "en-US": "and pixelize your first decoration!", "zh-CN": "并像素化你的第一个装饰！" },
+      { "en-US": "Get", "zh-CN": "获取" },
+      {
+        "en-US": /^Get (\d+) items? for$/,
+        "zh-CN": (text) => {
+          const m = /^Get (\d+) items? for$/.exec(text);
+          return m ? `获取 ${m[1]} 个，花费` : text;
+        }
+      },
+      {
+        "en-US": /^Unselect \((\d+)\)$/,
+        "zh-CN": (text) => text.replace(/^Unselect \((\d+)\)$/, "取消选择（$1）")
+      }
+    ]
+  };
+  var inventory_extra_default = content38;
+
   // src/dict/index.ts
-  var dict_default = [...pages_default, common_default, lobby_default, room_extra_default, market_extra_default, account_extra_default];
+  var dict_default = [...pages_default, common_default, lobby_default, room_extra_default, market_extra_default, account_extra_default, resources_default, inventory_extra_default];
 
   // src/main.ts
   var enabled = true;

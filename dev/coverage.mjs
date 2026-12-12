@@ -58,6 +58,23 @@ for (const f of app2Files) {
 const app2Unique = [...new Set(app2)]
 const app2Missing = app2Unique.filter((s) => !isCovered(s))
 
+// 真机上抓下来的未翻译清单（市场 / 库存），当作回归基线
+let harvest = { total: 0, missing: [] }
+try {
+    const files = readdirSync('dev/fixtures').filter((f) => /^harvest-.*\.txt$/.test(f))
+    const all = []
+    for (const f of files) {
+        for (const line of readFileSync(join('dev/fixtures', f), 'utf8').split('\n')) {
+            const t = line.trim()
+            if (t) all.push(t)
+        }
+    }
+    harvest.total = all.length
+    harvest.missing = [...new Set(all)].filter((s) => !isCovered(s))
+} catch {
+    /* 没有 fixtures 就跳过 */
+}
+
 const pct = (a, b) => `${((a / b) * 100).toFixed(1)}%`
 
 const report = {
@@ -70,6 +87,7 @@ const report = {
     },
     templateAttr: { total: templates.attrs.length, missing: tplAttrMissing.length },
     app2: { total: app2Unique.length, missing: app2Missing.length, coverage: pct(app2Unique.length - app2Missing.length, app2Unique.length) },
+    harvest: { total: harvest.total, missing: harvest.missing.length, missingList: harvest.missing },
     tplMissing,
     tplAttrMissing,
     app2Missing
@@ -84,7 +102,8 @@ console.log(
             dict: report.dict,
             template: report.template,
             templateAttr: report.templateAttr,
-            app2: report.app2
+            app2: report.app2,
+            harvest: { total: report.harvest.total, missing: report.harvest.missing }
         },
         null,
         2

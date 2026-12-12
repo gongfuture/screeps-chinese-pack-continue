@@ -1,0 +1,81 @@
+Metal
+Biomass
+Silicon
+Mist
+Ops
+Oxygen
+Hydrogen
+Zynthium
+Lemergium
+Utrium
+Keanium
+Catalyst
+Oxidant
+Reductant
+Zynthium bar
+Lemergium bar
+Utrium bar
+Keanium bar
+Purifier
+Battery
+Ghodium melt
+Composite
+Crystal
+Liquid
+Alloy
+Tube
+Fixtures
+Frame
+Hydraulics
+Machine
+Cell
+Phlegm
+Tissue
+Muscle
+Organoid
+Organism
+Wire
+Switch
+Transistor
+Microchip
+Circuit
+Device
+Condensate
+Concentrate
+Extract
+Spirit
+Emanation
+Essence
+Hydroxide
+Zynthium Keanite
+Utrium Lemergite
+Keanium Hydride
+Keanium Acid
+Catalyzed Keanium Acid
+Keanium Oxide
+Keanium Alkalide
+Catalyzed Keanium Alkalide
+Utrium Hydride
+Utrium Acid
+Catalyzed Utrium Acid
+Utrium Oxide
+Utrium Alkalide
+Catalyzed Utrium Alkalide
+Lemergium Hydride
+Lemergium Acid
+Catalyzed Lemergium Acid
+Lemergium Oxide
+Lemergium Alkalide
+Catalyzed Lemergium Alkalide
+Zynthium Hydride
+Zynthium Acid
+Catalyzed Zynthium Acid
+Zynthium Oxide
+Zynthium Alkalide
+Catalyzed Zynthium Alkalide
+Ghodium Hydride
+Ghodium Acid
+Catalyzed Ghodium Acid
+Ghodium Oxide
+Ghodium Alkalide
+Catalyzed Ghodium Alkalide
