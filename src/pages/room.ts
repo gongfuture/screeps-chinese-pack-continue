@@ -127,7 +127,7 @@ const content: PageContent = {
         { 'en-US': 'Amount:', 'zh-CN': '数量：', 'reuse': true },
         { 'en-US': 'Regeneration in:', 'zh-CN': '重新生成于:', 'reuse': true },
         { 'en-US': 'Learn more', 'zh-CN': '了解更多', 'reuse': true },
-        { 'en-US': 'Build an extractor here to mine this mineral deposit.', 'zh-CN': '在此处建筑一个 extractor 以采集该矿藏。', 'reuse': true },
+        { 'en-US': 'Build an extractor here to mine this mineral deposit.', 'zh-CN': '在此建造一座矿机，以开采该矿藏。', 'reuse': true },
         { 'en-US': 'Amount:', 'zh-CN': '数量：', 'reuse': true },
 
         { 'en-US': 'Level:', 'zh-CN': '等级：', 'reuse': true },
@@ -144,7 +144,7 @@ const content: PageContent = {
         // 建筑过多弹窗
         {
             'en-US': 'You have too many construction sites. The maximum number of construction sites per player is 100.',
-            'zh-CN': '您创建的 construction site 过多。每个玩家能够创建的 construction site 上限为 100。',
+            'zh-CN': '您创建的建筑工地过多。每个玩家能够创建的建筑工地上限为 100。',
             'reuse': true
         },
         // 下方提示
@@ -190,7 +190,7 @@ const content: PageContent = {
         { 'en-US': 'Remotely transfers energy to another Link in the same room.', 'zh-CN': '能够向同房间的 Link 远距离传送能量。', 'reuse': true },
         { 'en-US': 'Allows to mine a mineral deposit.', 'zh-CN': '允许玩家采集矿物。', 'reuse': true },
         { 'en-US': 'Produces mineral compounds and boosts creeps.', 'zh-CN': '能够制造矿物化合物并强化 creep。', 'reuse': true },
-        { 'en-US': 'Sends any resources to a\u00A0Terminal in another room.', 'zh-CN': '能够向另一房间的 Terminal 发送任意资源。', 'reuse': true },
+        { 'en-US': 'Sends any resources to a\u00A0Terminal in another room.', 'zh-CN': '能够向另一房间的终端发送任意资源。', 'reuse': true },
         { 'en-US': 'Produces trade commodities.', 'zh-CN': '能够生产可交易商品。', 'reuse': true },
         { 'en-US': 'Spawns creeps using energy contained in the room spawns and extensions.', 'zh-CN': '使用房间内 Spawn 与 Extension 储备的能量生产 creep。', 'reuse': true },
         { 'en-US': 'Provides visibility into a distant room from your script.', 'zh-CN': '能够使您的脚本获取远处一房间的视野。', 'reuse': true },
@@ -214,13 +214,13 @@ const content: PageContent = {
         },
         // 建筑工地面板
         { 'en-US': 'Construction Site', 'zh-CN': '建筑工地', 'reuse': true },
-        { 'en-US': 'Structure:', 'zh-CN': '建筑(structure):', 'reuse': true },
-        { 'en-US': 'Progress:', 'zh-CN': '进度(progress):', 'reuse': true },
+        { 'en-US': 'Structure:', 'zh-CN': '建筑：', 'reuse': true },
+        { 'en-US': 'Progress:', 'zh-CN': '进度：', 'reuse': true },
         { 'en-US': 'Remove construction site', 'zh-CN': '移除建筑工地', 'reuse': true },
 
         // creep 面板
-        { 'en-US': 'Suicide', 'zh-CN': '自杀 suicide' },
-        { 'en-US': 'View memory', 'zh-CN': '查看 memory' },
+        { 'en-US': 'Suicide', 'zh-CN': '自毁' },
+        { 'en-US': 'View memory', 'zh-CN': '查看内存' },
         { 'en-US': 'Body', 'zh-CN': '部件' },
 
         // powercreep
@@ -238,8 +238,8 @@ const content: PageContent = {
         { 'en-US': 'Hardware acceleration (WebGL)', 'zh-CN': '硬件加速（WebGL）', 'reuse': true },
         { 'en-US': 'Show metrics', 'zh-CN': '显示相关参数', 'reuse': true },
         { 'en-US': 'HD resolution:', 'zh-CN': '高清显示设置:', 'reuse': true },
-        { 'en-US': 'Upscaling (performance)', 'zh-CN': 'Upscaling（性能）', 'reuse': true },
-        { 'en-US': 'Native (quality)', 'zh-CN': 'Native（效果）', 'reuse': true },
+        { 'en-US': 'Upscaling (performance)', 'zh-CN': '升采样（性能优先）', 'reuse': true },
+        { 'en-US': 'Native (quality)', 'zh-CN': '原生分辨率（画质优先）', 'reuse': true },
         { 'en-US': 'Normal', 'zh-CN': '正常', 'reuse': true },
         { 'en-US': 'Low', 'zh-CN': '低', 'reuse': true },
         { 'en-US': 'Disabled', 'zh-CN': '关闭', 'reuse': true },
@@ -289,7 +289,7 @@ const content: PageContent = {
         { 'en-US': 'Last cooldown:', 'zh-CN': '上一次采集冷却:', 'reuse': true },
 
         // powerbank
-        { 'en-US': 'Power:', 'zh-CN': 'Power 容量:', 'reuse': true },
+        { 'en-US': 'Power:', 'zh-CN': '超能：', 'reuse': true },
         { 'en-US': 'This structure emits bright light and splashes of sparks.', 'zh-CN': '这个建筑散发着亮光，飞溅出火星。', 'reuse': true },
 
         // tombstone

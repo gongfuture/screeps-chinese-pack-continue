@@ -17,7 +17,7 @@ const OVERVIEW_HEADER: MultipleMap = {
  * 图表右上角的下拉框选项
  */
 const GRAPH_SELECT_LIST: MultipleMap = {
-    'Power processed': 'power 处理',
+    'Power processed': '超能处理量',
     'Control points': '控制点数',
     'Energy harvested': '能量采集',
     'Energy spent on construction': '能量 - 建筑消耗',

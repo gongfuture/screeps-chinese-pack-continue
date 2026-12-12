@@ -130,7 +130,7 @@ const content: PageContent = {
         { 'en-US': 'Month', 'zh-CN': '月' },
         { 'en-US': 'Year', 'zh-CN': '年' },
         { 'en-US': 'Creep', 'zh-CN': 'Creep' },
-        { 'en-US': 'Spawn', 'zh-CN': 'Spawn' },
+        { 'en-US': 'Spawn', 'zh-CN': '母巢' },
         { 'en-US': 'Player', 'zh-CN': '玩家' },
         { 'en-US': 'Rank', 'zh-CN': '排名' },
         { 'en-US': 'Search by name', 'zh-CN': '按名称搜索' },
@@ -153,11 +153,11 @@ const content: PageContent = {
 
         // ---------------------------------------------------------------- 排行榜说明
         { 'en-US': 'The leaderboard of players expansion during a month. You earn rating points for upgrading any of your Controllers.', 'zh-CN': '每月玩家扩张排行榜。升级任意控制器可以获得评级积分。' },
-        { 'en-US': 'The leaderboard of power gained during a month. You earn rating points for processing power in your Power Spawns.', 'zh-CN': '每月 Power 获取排行榜。在 Power Spawn 中加工 Power 可以获得评级积分。' },
+        { 'en-US': 'The leaderboard of power gained during a month. You earn rating points for processing power in your Power Spawns.', 'zh-CN': '本排行统计了玩家本月获得的超能。您可以通过在超能母巢中处理超能来获得排名积分。' },
         { 'en-US': 'In the end of the month, your rank is reset.', 'zh-CN': '每月底排名会重置。' },
 
         // ---------------------------------------------------------------- 世界地图 / 位面
-        { 'en-US': 'Check out alpha version of the new world map with support of Decorations and Map Visuals (coming soon)', 'zh-CN': '看看新版世界地图的 alpha 版本，支持装饰与地图视觉效果（即将推出）' },
+        { 'en-US': 'Check out alpha version of the new world map with support of Decorations and Map Visuals (coming soon)', 'zh-CN': '切换到支持装饰与地图视觉效果（即将推出）的新版世界地图' },
         { 'en-US': 'World shards are isolated from each other and run your code separately. Your creeps can travel between them using special portals.', 'zh-CN': '位面之间互相隔离，各自独立运行你的代码。你的 creep 可以通过特殊传送门在位面之间穿行。' },
         { 'en-US': 'Loading replay...', 'zh-CN': '正在加载回放...' },
         { 'en-US': 'Replay not found', 'zh-CN': '未找到回放' },

@@ -68,7 +68,7 @@ const content: PageContent = {
         { 'en-US': 'Note:', 'zh-CN': '注意：', 'reuse': true },
         {
             'en-US': 'you will NOT be able to spawn again in the same\n        room within 3 days since the initial spawn placement!',
-            'zh-CN': '在放置第一个 spawn 之后的三天内，您将无法再次重生在相同房间中。',
+            'zh-CN': '在放置第一个母巢之后的三天内，您将无法再次重生在相同房间中。',
             'reuse': true
         },
         { 'en-US': 'Cancel', 'zh-CN': '取消', 'reuse': true }

@@ -210,11 +210,11 @@ const TIP_CONTENT = {
 }
 
 const tips: TranslationContent[] = [
-    { 'en-US': 'Do you want to turn off tips of the day?', 'zh-CN': '你想要关闭每日 TIP 么？', 'reuse': true },
+    { 'en-US': 'Do you want to turn off tips of the day?', 'zh-CN': '您想关闭每日提示吗？', 'reuse': true },
 
-    { 'en-US': 'Tip of the day:', 'zh-CN': '每日 TIP：' },
+    { 'en-US': 'Tip of the day:', 'zh-CN': '每日提示：' },
     { 'en-US': 'Don\'t show tips', 'zh-CN': '不再显示' },
-    { 'en-US': 'Next tip', 'zh-CN': '下个 tip' },
+    { 'en-US': 'Next tip', 'zh-CN': '下一个提示' },
 
     {
         'selector': '.tutorial-content > section > p > span',

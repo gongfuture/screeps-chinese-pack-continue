@@ -1,7 +1,7 @@
 const content: PageContent = {
     hashs: ['#!/shards'],
     content: [
-        { 'en-US': 'Shards', 'zh-CN': '位面 Shards' },
+        { 'en-US': 'Shards', 'zh-CN': '位面' },
         {
             'selector': '._back',
             'zh-CN': (el: HTMLElement) => {

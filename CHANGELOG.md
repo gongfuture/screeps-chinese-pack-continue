@@ -1,5 +1,18 @@
 # 更新日志
 
+## 2.1.3 — 2026-12-13
+
+- 中文环境显示的标题改成 **Screeps 汉化（续）**，一眼看出是续作；英文名同步为 `Screeps Chinese Pack (continued)`
+- 从 [zkl2333 的 screeps-chinese-pack](https://github.com/zkl2333/screeps-chinese-pack)（Greasy Fork 589620，同为 MIT、同一份老底子）借来 **157 条**我们没有的文案：服务器维护提示、订阅与点数兑换、端口传送门、结构解说、通知间隔、论坛发帖限制等
+- 就地修掉 27 条中文里还夹着英文的译文：`Spawn` → 母巢、`Suicide` → 自毁、`View memory` → 查看内存、`Structure:` → 建筑：、`Power processed` → 超能处理量、`Inter-shard Portal` → 跨位面传送门、`Upscaling` → 升采样……（他们的措辞比 v1 的「自杀 suicide」「查看 memory」干净）
+- 术语统一：他们的「镜面」按我们的口径改成「位面」，「守卫巢穴」→ 守护者巢穴
+- 模板覆盖率：app2 87.7% → **88.8%**，词典 1320 → 1477 条精确匹配
+
+## 2.1.2 — 2026-12-12
+
+- 补 `docs/img/room.jpg`、`docs/img/market.jpg` 两张截图，README 与 Greasy Fork 脚本页都引用
+- Greasy Fork 自己不支持上传图片，所以走 raw 地址引用
+
 ## 2.1.1 — 2026-12-12
 
 - 更名：仓库 → `gongfuture/screeps-chinese-pack-continue`，脚本 `@name` → `screeps-chinese-pack-continue`，和原仓库区分开（这是续作，不是原版）

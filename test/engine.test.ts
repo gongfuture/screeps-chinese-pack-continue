@@ -56,6 +56,22 @@ describe('文本翻译', () => {
     })
 })
 
+describe('从 zkl2333 那份借来的条目', () => {
+    const cases: Array<[string, string]> = [
+        ['Tombstone', '墓碑'],
+        ['Inter-shard Portal', '跨位面传送门'],
+        ['The server is under maintenance. Please reload the page.', '服务器正在维护中，请重新加载页面。'],
+        ['Activation code is invalid', '激活码无效'],
+        ['No tokens', '暂无令牌'],
+        ['Every 3 hours', '每 3 小时']
+    ]
+
+    it.each(cases)('%s -> %s', (en, zh) => {
+        const dom = boot(`<span id="s">${en}</span>`)
+        expect(textOf(dom, '#s')).toBe(zh)
+    })
+})
+
 describe('资源名（照 screeps-cn 中文文档的译名表）', () => {
     const cases: Array<[string, string]> = [
         ['Zynthium', '仁笛'],

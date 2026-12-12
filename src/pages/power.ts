@@ -135,7 +135,7 @@ const content: PageContent = {
         // OPERATE_FACTORY
         {
             'en-US': 'Set the level of the factory to the level of the power. This action is permanent, it cannot be undone, and another power level cannot be applied. Apply the same power again to renew its effect.',
-            'zh-CN': '将 factory 的等级设置为该超能的等级。该操作是永久性的，无法撤销，并且无法用其他等级的同类超能进行覆盖。施加相同等级的超能来重新激活该效果。',
+            'zh-CN': '将工厂等级设为该超能力的等级。该操作是永久性的，无法撤销，也不能再施加其他等级的该能力。再次施加同一能力可刷新其效果。',
             'reuse': true
         },
 
@@ -148,7 +148,7 @@ const content: PageContent = {
 
         // OPERATE_POWER
         { 'en-US': 'Increase power processing speed of a Power Spawn by', 'zh-CN': '提高 PowerSpawn 的单次 power 处理速率', 'reuse': true },
-        { 'en-US': 'units per tick.', 'zh-CN': ' 点每 tick。', 'reuse': true },
+        { 'en-US': 'units per tick.', 'zh-CN': '点。', 'reuse': true },
 
         // DISRUPT_TERMINAL
         { 'en-US': 'Block withdrawing resources from the terminal.', 'zh-CN': '阻止从 terminal 中取出资源。', 'reuse': true },

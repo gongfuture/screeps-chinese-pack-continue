@@ -6,6 +6,7 @@ import marketExtra from './market-extra'
 import accountExtra from './account-extra'
 import resources from './resources'
 import inventoryExtra from './inventory-extra'
+import borrowed from './borrowed'
 
 /**
  * 全部页面词典。
@@ -16,4 +17,4 @@ import inventoryExtra from './inventory-extra'
  *
  * 页面词典晚于全局词典入表，所以同一条英文以页面词典为准。
  */
-export default [...pages, common, lobby, roomExtra, marketExtra, accountExtra, resources, inventoryExtra]
+export default [...pages, common, lobby, roomExtra, marketExtra, accountExtra, resources, inventoryExtra, borrowed]

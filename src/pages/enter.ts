@@ -55,7 +55,7 @@ const content: PageContent = {
         }, */
         { 'en-US': 'View details', 'zh-CN': '了解更多细节' },
         { 'en-US': 'To join the season you need to have', 'zh-CN': '您需要' },
-        { 'en-US': 'season keys.', 'zh-CN': '赛季key。' },
+        { 'en-US': 'season keys.', 'zh-CN': '赛季钥匙。' },
         {
             'en-US': 'You need a Steam license or full unlocked CPU to start playing in the Persistent World.',
             'zh-CN': '在永恒世界游玩您需要一个 Steam 许可或完全解锁的 CPU 权限。'

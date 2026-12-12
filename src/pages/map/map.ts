@@ -84,7 +84,7 @@ const content: PageContent = {
         { 'en-US': 'Energy spent:', 'zh-CN': '能量消耗: ', 'reuse': true },
         { 'en-US': 'Body parts produced:', 'zh-CN': '身体部件生产数量: ', 'reuse': true },
         { 'en-US': 'Body parts lost:', 'zh-CN': '身体部件损失数量: ', 'reuse': true },
-        { 'en-US': 'Power processed:', 'zh-CN': 'power 精炼: ', 'reuse': true },
+        { 'en-US': 'Power processed:', 'zh-CN': '超能处理量：', 'reuse': true },
         // 未选择房间时
         { 'en-US': 'Welcome to the', 'zh-CN': '欢迎来到 ', 'reuse': true },
         { 'en-US': 'screeps world', 'zh-CN': 'SCREEPS 世界', 'reuse': true },

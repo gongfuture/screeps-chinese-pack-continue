@@ -68,8 +68,8 @@ const content: PageContent = {
         },
         { 'en-US': 'Transfer to Steam', 'zh-CN': '转移到 Steam 库存', 'reuse': true },
         { 'en-US': 'Convert to pixels', 'zh-CN': '分解为 pixel', 'reuse': true },
-        { 'en-US': 'Convert to Pixels', 'zh-CN': '分解为 pixel', 'reuse': true },
-        { 'en-US': 'Are you sure you want to convert decoration(s) back to pixels?', 'zh-CN': '确定要将装饰物们分解为pixel吗？', 'reuse': true },
+        { 'en-US': 'Convert to Pixels', 'zh-CN': '分解为像素', 'reuse': true },
+        { 'en-US': 'Are you sure you want to convert decoration(s) back to pixels?', 'zh-CN': '确定要将这些装饰物分解为像素吗？', 'reuse': true },
         { 'en-US': 'You', 'zh-CN': '你', 'reuse': true },
         { 'en-US': 'can not', 'zh-CN': '将不能', 'reuse': true },
         { 'en-US': 'use decoration in the future.', 'zh-CN': '继续使用此装饰物', 'reuse': true },
@@ -271,7 +271,7 @@ const content: PageContent = {
         // pixel
         {
             'en-US': 'Pixels are used to pixelize new decorations.',
-            'zh-CN': 'Pixels 可以用来抽取新装饰物。',
+            'zh-CN': '像素可以用来抽取新的装饰物。',
             'reuse': true
         },
         {

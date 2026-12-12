@@ -186,6 +186,7 @@ const s = document.createElement('script'); s.textContent = code; document.head.
 ## 致谢与许可
 
 - 原始脚本：[HoPGoldy/screeps-chinese-pack](https://github.com/HoPGoldy/screeps-chinese-pack)（MIT），以及同源的 [screeps-cn/screeps-chinese-pack](https://github.com/screeps-cn/screeps-chinese-pack)
+- 部分文案借自 [zkl2333/screeps-chinese-pack](https://github.com/zkl2333/screeps-chinese-pack)（MIT，同一份老底子的另一个续作）：服务器维护、订阅兑换、传送门、结构解说等 157 条，另有一批措辞比 v1 干净的修订
 - 术语来源：[Screeps 中文文档](https://screeps-cn.github.io/)——矿物名（奥纯 / 克安 / 灵摩 / 仁笛 / 萃托 / 寇丁）、化合物规律、超能（power）等都以它为准，不做自行音译
 - 本仓库沿用 MIT 许可，见 [LICENSE](LICENSE)
 

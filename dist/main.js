@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         screeps-chinese-pack-continue
-// @name:zh-CN   Screeps 汉化
-// @name:en      Screeps Chinese Pack
+// @name:zh-CN   Screeps 汉化（续）
+// @name:en      Screeps Chinese Pack (continued)
 // @namespace    https://github.com/gongfuture/screeps-chinese-pack-continue
-// @version      2.1.2
+// @version      2.1.3
 // @description  Chinese localization for the Screeps web client: room panels, market, inventory, seasons lobby, account pages.
 // @description:zh-CN 把 screeps.com 网页客户端汉化：房间面板、市场、库存、赛季大厅、账号设置都翻，代码/控制台/聊天保持原样。
 // @author       gongfuture（原作者 HoPGoldy）
@@ -22,7 +22,7 @@
 "use strict";
 (() => {
   // src/config.ts
-  var VERSION = false ? "dev" : "2.1.2";
+  var VERSION = false ? "dev" : "2.1.3";
   var STORAGE_KEY = "screeps-zh-pack:enabled";
   var DOCUMENT_CN = "https://screeps-cn.gitee.io";
   var BLACKLIST_SELECTOR = [
@@ -510,7 +510,7 @@
     "Power<br>processed": "power 处理"
   };
   var GRAPH_SELECT_LIST = {
-    "Power processed": "power 处理",
+    "Power processed": "超能处理量",
     "Control points": "控制点数",
     "Energy harvested": "能量采集",
     "Energy spent on construction": "能量 - 建筑消耗",
@@ -616,7 +616,7 @@
       { "en-US": "Note:", "zh-CN": "注意：", "reuse": true },
       {
         "en-US": "you will NOT be able to spawn again in the same\n        room within 3 days since the initial spawn placement!",
-        "zh-CN": "在放置第一个 spawn 之后的三天内，您将无法再次重生在相同房间中。",
+        "zh-CN": "在放置第一个母巢之后的三天内，您将无法再次重生在相同房间中。",
         "reuse": true
       },
       { "en-US": "Cancel", "zh-CN": "取消", "reuse": true }
@@ -734,10 +734,10 @@
     "Use storage to not lose surplus of mined resources.": "使用 storage 来存储开采出来的过量资源。"
   };
   var tips = [
-    { "en-US": "Do you want to turn off tips of the day?", "zh-CN": "你想要关闭每日 TIP 么？", "reuse": true },
-    { "en-US": "Tip of the day:", "zh-CN": "每日 TIP：" },
+    { "en-US": "Do you want to turn off tips of the day?", "zh-CN": "您想关闭每日提示吗？", "reuse": true },
+    { "en-US": "Tip of the day:", "zh-CN": "每日提示：" },
     { "en-US": "Don't show tips", "zh-CN": "不再显示" },
-    { "en-US": "Next tip", "zh-CN": "下个 tip" },
+    { "en-US": "Next tip", "zh-CN": "下一个提示" },
     {
       "selector": ".tutorial-content > section > p > span",
       "zh-CN": translateMultiple(TIP_CONTENT),
@@ -878,7 +878,7 @@
       { "en-US": "Amount:", "zh-CN": "数量：", "reuse": true },
       { "en-US": "Regeneration in:", "zh-CN": "重新生成于:", "reuse": true },
       { "en-US": "Learn more", "zh-CN": "了解更多", "reuse": true },
-      { "en-US": "Build an extractor here to mine this mineral deposit.", "zh-CN": "在此处建筑一个 extractor 以采集该矿藏。", "reuse": true },
+      { "en-US": "Build an extractor here to mine this mineral deposit.", "zh-CN": "在此建造一座矿机，以开采该矿藏。", "reuse": true },
       { "en-US": "Amount:", "zh-CN": "数量：", "reuse": true },
       { "en-US": "Level:", "zh-CN": "等级：", "reuse": true },
       { "en-US": "Safe modes available:", "zh-CN": "剩余安全模式:", "reuse": true },
@@ -893,7 +893,7 @@
       // 建筑过多弹窗
       {
         "en-US": "You have too many construction sites. The maximum number of construction sites per player is 100.",
-        "zh-CN": "您创建的 construction site 过多。每个玩家能够创建的 construction site 上限为 100。",
+        "zh-CN": "您创建的建筑工地过多。每个玩家能够创建的建筑工地上限为 100。",
         "reuse": true
       },
       // 下方提示
@@ -939,7 +939,7 @@
       { "en-US": "Remotely transfers energy to another Link in the same room.", "zh-CN": "能够向同房间的 Link 远距离传送能量。", "reuse": true },
       { "en-US": "Allows to mine a mineral deposit.", "zh-CN": "允许玩家采集矿物。", "reuse": true },
       { "en-US": "Produces mineral compounds and boosts creeps.", "zh-CN": "能够制造矿物化合物并强化 creep。", "reuse": true },
-      { "en-US": "Sends any resources to a Terminal in another room.", "zh-CN": "能够向另一房间的 Terminal 发送任意资源。", "reuse": true },
+      { "en-US": "Sends any resources to a Terminal in another room.", "zh-CN": "能够向另一房间的终端发送任意资源。", "reuse": true },
       { "en-US": "Produces trade commodities.", "zh-CN": "能够生产可交易商品。", "reuse": true },
       { "en-US": "Spawns creeps using energy contained in the room spawns and extensions.", "zh-CN": "使用房间内 Spawn 与 Extension 储备的能量生产 creep。", "reuse": true },
       { "en-US": "Provides visibility into a distant room from your script.", "zh-CN": "能够使您的脚本获取远处一房间的视野。", "reuse": true },
@@ -962,12 +962,12 @@
       },
       // 建筑工地面板
       { "en-US": "Construction Site", "zh-CN": "建筑工地", "reuse": true },
-      { "en-US": "Structure:", "zh-CN": "建筑(structure):", "reuse": true },
-      { "en-US": "Progress:", "zh-CN": "进度(progress):", "reuse": true },
+      { "en-US": "Structure:", "zh-CN": "建筑：", "reuse": true },
+      { "en-US": "Progress:", "zh-CN": "进度：", "reuse": true },
       { "en-US": "Remove construction site", "zh-CN": "移除建筑工地", "reuse": true },
       // creep 面板
-      { "en-US": "Suicide", "zh-CN": "自杀 suicide" },
-      { "en-US": "View memory", "zh-CN": "查看 memory" },
+      { "en-US": "Suicide", "zh-CN": "自毁" },
+      { "en-US": "View memory", "zh-CN": "查看内存" },
       { "en-US": "Body", "zh-CN": "部件" },
       // powercreep
       { "en-US": "Class:", "zh-CN": "种类：", "reuse": true },
@@ -983,8 +983,8 @@
       { "en-US": "Hardware acceleration (WebGL)", "zh-CN": "硬件加速（WebGL）", "reuse": true },
       { "en-US": "Show metrics", "zh-CN": "显示相关参数", "reuse": true },
       { "en-US": "HD resolution:", "zh-CN": "高清显示设置:", "reuse": true },
-      { "en-US": "Upscaling (performance)", "zh-CN": "Upscaling（性能）", "reuse": true },
-      { "en-US": "Native (quality)", "zh-CN": "Native（效果）", "reuse": true },
+      { "en-US": "Upscaling (performance)", "zh-CN": "升采样（性能优先）", "reuse": true },
+      { "en-US": "Native (quality)", "zh-CN": "原生分辨率（画质优先）", "reuse": true },
       { "en-US": "Normal", "zh-CN": "正常", "reuse": true },
       { "en-US": "Low", "zh-CN": "低", "reuse": true },
       { "en-US": "Disabled", "zh-CN": "关闭", "reuse": true },
@@ -1026,7 +1026,7 @@
       { "en-US": "Deposit:", "zh-CN": "沉积物：", "reuse": true },
       { "en-US": "Last cooldown:", "zh-CN": "上一次采集冷却:", "reuse": true },
       // powerbank
-      { "en-US": "Power:", "zh-CN": "Power 容量:", "reuse": true },
+      { "en-US": "Power:", "zh-CN": "超能：", "reuse": true },
       { "en-US": "This structure emits bright light and splashes of sparks.", "zh-CN": "这个建筑散发着亮光，飞溅出火星。", "reuse": true },
       // tombstone
       { "en-US": "Death time:", "zh-CN": "死亡时间:", "reuse": true },
@@ -1572,7 +1572,7 @@
       // OPERATE_FACTORY
       {
         "en-US": "Set the level of the factory to the level of the power. This action is permanent, it cannot be undone, and another power level cannot be applied. Apply the same power again to renew its effect.",
-        "zh-CN": "将 factory 的等级设置为该超能的等级。该操作是永久性的，无法撤销，并且无法用其他等级的同类超能进行覆盖。施加相同等级的超能来重新激活该效果。",
+        "zh-CN": "将工厂等级设为该超能力的等级。该操作是永久性的，无法撤销，也不能再施加其他等级的该能力。再次施加同一能力可刷新其效果。",
         "reuse": true
       },
       // REGEN_SOURCE
@@ -1582,7 +1582,7 @@
       { "en-US": "mineral units in a deposit every 10 ticks.", "zh-CN": " 点矿物于 mineral 中 / 每 10 tick。", "reuse": true },
       // OPERATE_POWER
       { "en-US": "Increase power processing speed of a Power Spawn by", "zh-CN": "提高 PowerSpawn 的单次 power 处理速率", "reuse": true },
-      { "en-US": "units per tick.", "zh-CN": " 点每 tick。", "reuse": true },
+      { "en-US": "units per tick.", "zh-CN": "点。", "reuse": true },
       // DISRUPT_TERMINAL
       { "en-US": "Block withdrawing resources from the terminal.", "zh-CN": "阻止从 terminal 中取出资源。", "reuse": true },
       // OPERATE_CONTROLLER
@@ -1872,8 +1872,8 @@
       },
       { "en-US": "Transfer to Steam", "zh-CN": "转移到 Steam 库存", "reuse": true },
       { "en-US": "Convert to pixels", "zh-CN": "分解为 pixel", "reuse": true },
-      { "en-US": "Convert to Pixels", "zh-CN": "分解为 pixel", "reuse": true },
-      { "en-US": "Are you sure you want to convert decoration(s) back to pixels?", "zh-CN": "确定要将装饰物们分解为pixel吗？", "reuse": true },
+      { "en-US": "Convert to Pixels", "zh-CN": "分解为像素", "reuse": true },
+      { "en-US": "Are you sure you want to convert decoration(s) back to pixels?", "zh-CN": "确定要将这些装饰物分解为像素吗？", "reuse": true },
       { "en-US": "You", "zh-CN": "你", "reuse": true },
       { "en-US": "can not", "zh-CN": "将不能", "reuse": true },
       { "en-US": "use decoration in the future.", "zh-CN": "继续使用此装饰物", "reuse": true },
@@ -2072,7 +2072,7 @@
       // pixel
       {
         "en-US": "Pixels are used to pixelize new decorations.",
-        "zh-CN": "Pixels 可以用来抽取新装饰物。",
+        "zh-CN": "像素可以用来抽取新的装饰物。",
         "reuse": true
       },
       {
@@ -2366,7 +2366,7 @@
       }, */
       { "en-US": "View details", "zh-CN": "了解更多细节" },
       { "en-US": "To join the season you need to have", "zh-CN": "您需要" },
-      { "en-US": "season keys.", "zh-CN": "赛季key。" },
+      { "en-US": "season keys.", "zh-CN": "赛季钥匙。" },
       {
         "en-US": "You need a Steam license or full unlocked CPU to start playing in the Persistent World.",
         "zh-CN": "在永恒世界游玩您需要一个 Steam 许可或完全解锁的 CPU 权限。"
@@ -2389,7 +2389,7 @@
   var content26 = {
     hashs: ["#!/shards"],
     content: [
-      { "en-US": "Shards", "zh-CN": "位面 Shards" },
+      { "en-US": "Shards", "zh-CN": "位面" },
       {
         "selector": "._back",
         "zh-CN": (el) => {
@@ -2495,7 +2495,7 @@
       { "en-US": "Energy spent:", "zh-CN": "能量消耗: ", "reuse": true },
       { "en-US": "Body parts produced:", "zh-CN": "身体部件生产数量: ", "reuse": true },
       { "en-US": "Body parts lost:", "zh-CN": "身体部件损失数量: ", "reuse": true },
-      { "en-US": "Power processed:", "zh-CN": "power 精炼: ", "reuse": true },
+      { "en-US": "Power processed:", "zh-CN": "超能处理量：", "reuse": true },
       // 未选择房间时
       { "en-US": "Welcome to the", "zh-CN": "欢迎来到 ", "reuse": true },
       { "en-US": "screeps world", "zh-CN": "SCREEPS 世界", "reuse": true },
@@ -2947,7 +2947,7 @@
       { "en-US": "Month", "zh-CN": "月" },
       { "en-US": "Year", "zh-CN": "年" },
       { "en-US": "Creep", "zh-CN": "Creep" },
-      { "en-US": "Spawn", "zh-CN": "Spawn" },
+      { "en-US": "Spawn", "zh-CN": "母巢" },
       { "en-US": "Player", "zh-CN": "玩家" },
       { "en-US": "Rank", "zh-CN": "排名" },
       { "en-US": "Search by name", "zh-CN": "按名称搜索" },
@@ -2969,10 +2969,10 @@
       { "en-US": "GPL", "zh-CN": "GPL" },
       // ---------------------------------------------------------------- 排行榜说明
       { "en-US": "The leaderboard of players expansion during a month. You earn rating points for upgrading any of your Controllers.", "zh-CN": "每月玩家扩张排行榜。升级任意控制器可以获得评级积分。" },
-      { "en-US": "The leaderboard of power gained during a month. You earn rating points for processing power in your Power Spawns.", "zh-CN": "每月 Power 获取排行榜。在 Power Spawn 中加工 Power 可以获得评级积分。" },
+      { "en-US": "The leaderboard of power gained during a month. You earn rating points for processing power in your Power Spawns.", "zh-CN": "本排行统计了玩家本月获得的超能。您可以通过在超能母巢中处理超能来获得排名积分。" },
       { "en-US": "In the end of the month, your rank is reset.", "zh-CN": "每月底排名会重置。" },
       // ---------------------------------------------------------------- 世界地图 / 位面
-      { "en-US": "Check out alpha version of the new world map with support of Decorations and Map Visuals (coming soon)", "zh-CN": "看看新版世界地图的 alpha 版本，支持装饰与地图视觉效果（即将推出）" },
+      { "en-US": "Check out alpha version of the new world map with support of Decorations and Map Visuals (coming soon)", "zh-CN": "切换到支持装饰与地图视觉效果（即将推出）的新版世界地图" },
       { "en-US": "World shards are isolated from each other and run your code separately. Your creeps can travel between them using special portals.", "zh-CN": "位面之间互相隔离，各自独立运行你的代码。你的 creep 可以通过特殊传送门在位面之间穿行。" },
       { "en-US": "Loading replay...", "zh-CN": "正在加载回放..." },
       { "en-US": "Replay not found", "zh-CN": "未找到回放" },
@@ -3171,13 +3171,13 @@
       { "en-US": "Jump into Power Era", "zh-CN": "进入超能时代" },
       { "en-US": "You have no Power Creeps yet.", "zh-CN": "你还没有 Power Creep。" },
       { "en-US": "You need 1 free Power Level in your account to create a new Power Creep.", "zh-CN": "你需要账户里有 1 点空闲 Power 等级才能创建新的 Power Creep。" },
-      { "en-US": "You need to have a Power Spawn in the world.", "zh-CN": "你需要世界里有一个 Power Spawn。" },
-      { "en-US": "Your Power Level should be less than 3.", "zh-CN": "你的 Power 等级应低于 3。" },
+      { "en-US": "You need to have a Power Spawn in the world.", "zh-CN": "您需要在世界中拥有一座超能母巢。" },
+      { "en-US": "Your Power Level should be less than 3.", "zh-CN": "您的超能等级须低于 3。" },
       { "en-US": "The first Power Creep class is", "zh-CN": "第一个 Power Creep 职业是" },
       { "en-US": "to spawn your first Power Creep!", "zh-CN": "以孵化你的第一个 Power Creep！" },
       { "en-US": "available now: Operator", "zh-CN": "现已可用：Operator" },
-      { "en-US": "lose 1 Power Level", "zh-CN": "失去 1 点 Power 等级" },
-      { "en-US": "Upgrade your Global Power level to 3 immediately", "zh-CN": "立即将全局 Power 等级提升到 3" },
+      { "en-US": "lose 1 Power Level", "zh-CN": "失去 1 点超能等级" },
+      { "en-US": "Upgrade your Global Power level to 3 immediately", "zh-CN": "立即将全局超能等级提升至 3" },
       { "en-US": "Select class", "zh-CN": "选择职业" },
       { "en-US": "operator", "zh-CN": "operator" },
       { "en-US": "executor", "zh-CN": "executor" },
@@ -3186,7 +3186,7 @@
       { "en-US": "Rooms:", "zh-CN": "房间：" },
       { "en-US": "GCL", "zh-CN": "GCL" },
       { "en-US": "GPL", "zh-CN": "GPL" },
-      { "en-US": "Global Power Level", "zh-CN": "全局 Power 等级" },
+      { "en-US": "Global Power Level", "zh-CN": "全局超能等级" },
       { "en-US": "No rank", "zh-CN": "暂无排名" },
       { "en-US": "Leaderboards", "zh-CN": "排行榜" },
       { "en-US": "View leaderboard", "zh-CN": "查看排行榜", reuse: true },
@@ -3197,7 +3197,7 @@
       { "en-US": "Energy spent on creeps", "zh-CN": "用于 creep 的能量" },
       { "en-US": "Creeps produced", "zh-CN": "生产的 creep" },
       { "en-US": "Creeps lost", "zh-CN": "损失的 creep" },
-      { "en-US": "Power processed", "zh-CN": "加工的 Power" },
+      { "en-US": "Power processed", "zh-CN": "超能处理量" },
       { "en-US": "Graph", "zh-CN": "图表" },
       { "en-US": "Owner:", "zh-CN": "所有者：" },
       { "en-US": "View room", "zh-CN": "查看房间" },
@@ -3732,8 +3732,173 @@
   };
   var inventory_extra_default = content38;
 
+  // src/dict/borrowed.ts
+  var content39 = {
+    hashs: ["#!/"],
+    content: [
+      { "en-US": "Normalize by tick duration", "zh-CN": "按 tick 时长归一化" },
+      { "en-US": "Switch to Season world", "zh-CN": "切换至赛季世界" },
+      { "en-US": "SALE!", "zh-CN": "促销！" },
+      { "en-US": "NEW!", "zh-CN": "新品！" },
+      { "en-US": "The server is under maintenance. Please reload the page.", "zh-CN": "服务器正在维护中，请重新加载页面。" },
+      { "en-US": "The server is under maintenance. Please restart.", "zh-CN": "服务器正在维护中，请重新启动。" },
+      { "en-US": "Under construction", "zh-CN": "建设中" },
+      { "en-US": "An error occured while logging into your Steam account. Please restart Steam and try again.", "zh-CN": "登录 Steam 账户时发生错误，请重启 Steam 后重试。" },
+      { "en-US": "Activation code is invalid", "zh-CN": "激活码无效" },
+      { "en-US": "Do you want to cancel your subscription?", "zh-CN": "确定要取消您的订阅吗？" },
+      { "en-US": "Posting on the forums is only allowed for users with an active subscription due to a large amount of spam. We are very sorry.", "zh-CN": "由于垃圾信息泛滥，只有活跃订阅用户才能在论坛发帖。非常抱歉。" },
+      { "en-US": "You must set an email in your account settings to post on the forums.", "zh-CN": "要在论坛发帖，您必须在账户设置中绑定邮箱。" },
+      { "en-US": "The game is not launched yet. Please try again on August 12", "zh-CN": "游戏尚未上线，请于 8 月 12 日再试。" },
+      { "en-US": "Less than a day", "zh-CN": "不足 1 天" },
+      { "en-US": "You have 1 day", "zh-CN": "剩余 1 天" },
+      { "en-US": "You already have an active subscription. Would you like to convert this credits coupon into subscription time? The conversion will be done based on 90 credits/day rate.", "zh-CN": "您已有有效订阅。是否要将此点数兑换券转换为订阅时长？兑换比例为每天 90 点。" },
+      { "en-US": "You still have CPU Credits to spend. To activate your subscription under the new model, please convert your Credits into subscription days.", "zh-CN": "您仍有 CPU 点数未使用。要按新模式激活订阅，请先将点数转换为订阅天数。" },
+      { "en-US": "The server is currently under maintenance. Please try again later.", "zh-CN": "服务器正在维护中，请稍后再试。" },
+      { "en-US": "An error occurred while connecting to the server. Please try again later.", "zh-CN": "连接服务器时发生错误，请稍后再试。" },
+      { "en-US": "Connection cannot be established. Please check your network settings and try again.", "zh-CN": "无法建立连接，请检查网络设置后重试。" },
+      { "en-US": "Your client version is incompatible with this server version.", "zh-CN": "您的客户端版本与此服务器版本不兼容。" },
+      { "en-US": "Unlock CPU in PTR activated", "zh-CN": "公共测试服 CPU 解锁已激活" },
+      { "en-US": "Your Global Power Level has been upgraded!", "zh-CN": "您的全局超能等级已提升！" },
+      { "en-US": "Open status page", "zh-CN": "打开状态页" },
+      { "en-US": "The password for this server is incorrect. Access denied.", "zh-CN": "该服务器密码不正确，访问被拒绝。" },
+      { "en-US": "subscription token", "zh-CN": "订阅令牌" },
+      { "en-US": "Subscription token", "zh-CN": "订阅令牌" },
+      { "en-US": "The Controller in this room is already captured by another player. It seems that somebody has come here ahead of you. Please choose another room.", "zh-CN": "该房间的控制器已被另一位玩家占领。看起来有人比您先到了这里。请选择另一个房间。" },
+      { "en-US": "Available:", "zh-CN": "可用：" },
+      { "en-US": "required", "zh-CN": "需要" },
+      { "en-US": "No controller", "zh-CN": "无控制器" },
+      { "en-US": "Ticks remaining", "zh-CN": "剩余 tick" },
+      { "en-US": "ago", "zh-CN": "前" },
+      { "en-US": "Portal", "zh-CN": "传送门" },
+      { "en-US": "portal", "zh-CN": "传送门" },
+      { "en-US": "Inter-shard Portal", "zh-CN": "跨位面传送门" },
+      { "en-US": "Intra-shard Portal", "zh-CN": "位面内传送门" },
+      { "en-US": "Tombstone", "zh-CN": "墓碑" },
+      { "en-US": "tombstone", "zh-CN": "墓碑" },
+      { "en-US": "spawn", "zh-CN": "母巢" },
+      { "en-US": "extension", "zh-CN": "扩展" },
+      { "en-US": "road", "zh-CN": "道路" },
+      { "en-US": "constructedWall", "zh-CN": "建筑墙壁" },
+      { "en-US": "Constructed Wall", "zh-CN": "建筑墙壁" },
+      { "en-US": "rampart", "zh-CN": "城墙" },
+      { "en-US": "container", "zh-CN": "容器" },
+      { "en-US": "storage", "zh-CN": "仓库" },
+      { "en-US": "tower", "zh-CN": "塔" },
+      { "en-US": "extractor", "zh-CN": "矿机" },
+      { "en-US": "lab", "zh-CN": "实验室" },
+      { "en-US": "terminal", "zh-CN": "终端" },
+      { "en-US": "observer", "zh-CN": "观察者" },
+      { "en-US": "powerSpawn", "zh-CN": "超能母巢" },
+      { "en-US": "powerBank", "zh-CN": "超能宝库" },
+      { "en-US": "nuker", "zh-CN": "核弹发射井" },
+      { "en-US": "factory", "zh-CN": "工厂" },
+      { "en-US": "controller", "zh-CN": "控制器" },
+      { "en-US": "Room Controller", "zh-CN": "房间控制器" },
+      { "en-US": "source", "zh-CN": "能量源" },
+      { "en-US": "mineral", "zh-CN": "矿物" },
+      { "en-US": "deposit", "zh-CN": "沉积物" },
+      { "en-US": "flag", "zh-CN": "旗帜" },
+      { "en-US": "Flag", "zh-CN": "旗帜" },
+      { "en-US": "ruin", "zh-CN": "废墟" },
+      { "en-US": "Ruin", "zh-CN": "废墟" },
+      { "en-US": "keeperLair", "zh-CN": "守护者巢穴" },
+      { "en-US": "Source Keeper Lair", "zh-CN": "守护者巢穴" },
+      { "en-US": "invaderCore", "zh-CN": "入侵核心" },
+      { "en-US": "Invader Core", "zh-CN": "入侵核心" },
+      { "en-US": "constructionSite", "zh-CN": "建筑工地" },
+      { "en-US": "nuke", "zh-CN": "核弹" },
+      { "en-US": "Nuke", "zh-CN": "核弹" },
+      { "en-US": "powerCreep", "zh-CN": "超能 creep" },
+      { "en-US": "Power Creep", "zh-CN": "超能 creep" },
+      { "en-US": "resource", "zh-CN": "资源" },
+      { "en-US": "Go to Novice Area", "zh-CN": "前往新手区" },
+      { "en-US": "Go to Tutorial", "zh-CN": "前往教程" },
+      { "en-US": "Place first spawn", "zh-CN": "放置第一个母巢" },
+      { "en-US": "Before you start in the real World, we recommend you to take the Tutorial that explains the game basics and everything you are going to face step by step. Have you already taken the tutorial?", "zh-CN": "在正式开始之前，我们建议您先通过教程了解游戏基础与将要面对的种种挑战。您是否已经完成了教程？" },
+      { "en-US": "Yes, I have", "zh-CN": "是的，已完成" },
+      { "en-US": "It is not allowed to destroy a structure when hostile creeps are in the room.", "zh-CN": "当房间中存在敌对 creep 时，不允许拆除建筑。" },
+      { "en-US": "There is a room in safe mode already. You can activate safe mode in only one room at the same time.", "zh-CN": "已有房间处于安全模式中，同一时间只能在一个房间内激活安全模式。" },
+      { "en-US": "There is no Controller in this room. Controllers allow players capture rooms and build facilities in them. A room with no Controller cannot be captured. Please choose another room.", "zh-CN": "该房间中没有控制器。控制器允许玩家占领房间并建造设施，没有控制器的房间无法被占领。请选择其他房间。" },
+      { "en-US": "There is no Controller in this room. Controllers allow players capture rooms and build facilities in them. Construction is impossible in this room.", "zh-CN": "该房间中没有控制器。控制器允许玩家占领房间并建造设施。此房间中无法进行建造。" },
+      { "en-US": "This room is not available for settlement yet. Please choose another room.", "zh-CN": "该房间暂不开放定居，请选择其他房间。" },
+      { "en-US": "You cannot create more than 10,000 flags.", "zh-CN": "旗帜数量不能超过 10,000 个。" },
+      { "en-US": "RCL not enough", "zh-CN": "房间控制等级不足" },
+      { "en-US": "You must own or reserve this room to generate invaders.", "zh-CN": "您必须拥有或预订该房间，才能生成入侵者。" },
+      { "en-US": "This room is marked as Novice Area. Only players with Global Control Level < 4 can spawn here. Please choose another room.", "zh-CN": "该房间位于新手区。仅全局控制等级低于 4 的玩家可在此放置母巢。请选择其他房间。" },
+      { "en-US": "How to Play", "zh-CN": "游戏手册" },
+      { "en-US": "Congratulations!", "zh-CN": "恭喜！" },
+      { "en-US": "Good luck and have fun scripting!", "zh-CN": "祝您好运，玩得开心！" },
+      { "en-US": "Not occupied by another player. Has the Room Controller for you to capture.\nHas energy sources. Find any claimable room on the game map, enter it,\nand place your first spawn by clicking on any vacant square.", "zh-CN": "未被其他玩家占领，并有可供您占领的房间控制器。\n拥有能量源。请在游戏地图上找到任意可占领房间，进入后点击空地放置您的第一座母巢。" },
+      { "en-US": "A branch with this name already exists and will be overwritten!", "zh-CN": "同名分支已存在，将被覆盖！" },
+      { "en-US": "You cannot create more than 30 branches. Please remove some existing branches to clone this branch.", "zh-CN": "分支数量不能超过 30 个，请先删除部分分支再克隆。" },
+      { "en-US": "You have unsaved changes in your current branch! It will be lost if you switch to another branch. Proceed?", "zh-CN": "当前分支有未保存的修改！切换分支将丢失这些修改，确定继续吗？" },
+      { "en-US": "Your remote scripts have been changed. Do you want to replace scripts on your local file system with the remote scripts?", "zh-CN": "远程脚本已变更，是否用远程脚本替换本地文件系统中的脚本？" },
+      { "en-US": "Your remote scripts have been changed. Do you want to replace scripts on your local file system with the remote scripts? Your local changes will be LOST!", "zh-CN": "远程脚本已变更，是否用远程脚本替换本地文件系统中的脚本？您的本地修改将丢失！" },
+      { "en-US": "Your script is not responding. Do you want to terminate it?", "zh-CN": "您的脚本无响应，是否终止它？" },
+      { "en-US": "Not Responding", "zh-CN": "无响应" },
+      { "en-US": "Incorrect memory path", "zh-CN": "内存路径不正确" },
+      { "en-US": "Data length has exceeded 100 KB limit.", "zh-CN": "数据长度超过 100 KB 限制。" },
+      { "en-US": "Always replace without asking", "zh-CN": "总是直接替换，不再询问" },
+      { "en-US": "This action cannot be undone! Are you sure?", "zh-CN": "该操作无法撤销！确定要继续吗？" },
+      { "en-US": "A creep working mainly in the rear, at your base, though it can be used as a saboteur in offensive operations.", "zh-CN": "这种 creep 主要在后方基地工作，不过也可在进攻中充当破坏者。" },
+      { "en-US": "This power creep is not very useful on its own, but it’s a team player. It influences and affects regular creeps, both friendly and hostile.", "zh-CN": "这种超能 creep 单独作战并不突出，但擅长团队配合，能影响友方和敌方的普通 creep。" },
+      { "en-US": "This creep class prefers working alone. Due to its skills, it’s a very effective performer in your economy or as a war machine when defending or attacking.", "zh-CN": "这种 creep 更适合单独行动。凭借其技能，无论是发展经济，还是在攻防中作为战争机器，都十分高效。" },
+      { "en-US": "(Under development)", "zh-CN": "（开发中）" },
+      { "en-US": "remaining.", "zh-CN": "后结束。" },
+      { "en-US": "Your account Global Power Level is not enough.", "zh-CN": "您账户的全局超能等级不足。" },
+      { "en-US": "You will", "zh-CN": "您将" },
+      { "en-US": "Buy Access Keys", "zh-CN": "购买访问密钥" },
+      { "en-US": "Get full access to all features once and for all", "zh-CN": "一次性永久解锁全部功能" },
+      { "en-US": "Get 500 and pixelize your first decoration!", "zh-CN": "获取 500 像素并抽取您的第一个装饰！" },
+      { "en-US": "Last season", "zh-CN": "上一赛季" },
+      { "en-US": "No tokens", "zh-CN": "暂无令牌" },
+      { "en-US": "5 min", "zh-CN": "5 分钟" },
+      { "en-US": "10 min", "zh-CN": "10 分钟" },
+      { "en-US": "30 min", "zh-CN": "30 分钟" },
+      { "en-US": "3 hours", "zh-CN": "3 小时" },
+      { "en-US": "6 hours", "zh-CN": "6 小时" },
+      { "en-US": "12 hours", "zh-CN": "12 小时" },
+      { "en-US": "3 days", "zh-CN": "3 天" },
+      { "en-US": "Immediately", "zh-CN": "立即" },
+      { "en-US": "Every 5 min", "zh-CN": "每 5 分钟" },
+      { "en-US": "Every 10 min", "zh-CN": "每 10 分钟" },
+      { "en-US": "Every 30 min", "zh-CN": "每 30 分钟" },
+      { "en-US": "Every 1 hour", "zh-CN": "每 1 小时" },
+      { "en-US": "Every 3 hours", "zh-CN": "每 3 小时" },
+      { "en-US": "Every 6 hours", "zh-CN": "每 6 小时" },
+      { "en-US": "Every 12 hours", "zh-CN": "每 12 小时" },
+      { "en-US": "Every 24 hours", "zh-CN": "每 24 小时" },
+      { "en-US": "Every 3 days", "zh-CN": "每 3 天" },
+      { "en-US": "Never", "zh-CN": "从不" },
+      { "en-US": "All notifications will be grouped and mailed out periodically using this interval.", "zh-CN": "所有通知将按此间隔合并后定期发送邮件。" },
+      { "en-US": "Send notifications when your script throws an error.", "zh-CN": "当您的脚本抛出错误时发送通知。" },
+      { "en-US": "Please specify your e-mail address first.", "zh-CN": "请先设置您的邮箱地址。" },
+      { "en-US": "All your scripts in Screeps account will be overwritten with this action! Are you sure?", "zh-CN": "此操作将覆盖您 Screeps 账户中的所有脚本！确定要继续吗？" },
+      { "en-US": "Memory segments:", "zh-CN": "内存片段：" },
+      { "en-US": "Isolated (default)", "zh-CN": "隔离（默认）" },
+      { "en-US": "Shared (legacy)", "zh-CN": "共享（旧版）" },
+      { "en-US": "FREE ENTRY", "zh-CN": "免费参加" },
+      { "en-US": "Buy with", "zh-CN": "花费" },
+      { "en-US": "Novice area", "zh-CN": "新手区" },
+      { "en-US": "days left", "zh-CN": "天剩余" },
+      { "en-US": "Set username", "zh-CN": "设置用户名" },
+      { "en-US": "This password reset link is no longer valid.", "zh-CN": "此密码重置链接已失效。" },
+      { "en-US": "View replay", "zh-CN": "查看回放" },
+      { "en-US": "Student", "zh-CN": "学生" },
+      { "en-US": "Tech geek", "zh-CN": "技术爱好者" },
+      { "en-US": "Tech professional", "zh-CN": "技术从业者" },
+      { "en-US": "None of the above", "zh-CN": "以上都不是" },
+      { "en-US": "to get a quick answer to your question from our community members.", "zh-CN": "向社区成员快速提问。" },
+      { "en-US": "this forum section", "zh-CN": "此论坛分区" },
+      { "en-US": "where other players can join its discussion.", "zh-CN": "，以便其他玩家一起讨论。" },
+      { "en-US": "If you report a bug, please specify your client and OS and attach a screenshot or screencast showing the issue.", "zh-CN": "如果您要报告缺陷，请注明客户端与操作系统，并附上能复现问题的截图或录屏。" },
+      { "en-US": "Check this box if your request requires immediate attention, for example when your account is not functioning properly. Please do so only when absolutely necessary.", "zh-CN": "仅在需要立即处理时勾选此项，例如账户无法正常使用。请务必只在确有必要时勾选。" }
+    ]
+  };
+  var borrowed_default = content39;
+
   // src/dict/index.ts
-  var dict_default = [...pages_default, common_default, lobby_default, room_extra_default, market_extra_default, account_extra_default, resources_default, inventory_extra_default];
+  var dict_default = [...pages_default, common_default, lobby_default, room_extra_default, market_extra_default, account_extra_default, resources_default, inventory_extra_default, borrowed_default];
 
   // src/main.ts
   var enabled = true;
