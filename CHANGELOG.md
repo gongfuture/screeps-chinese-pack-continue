@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.0.6 — 2026-12-12
+
+- 商品名统一到同一套译法：`Microchip` 微芯片、`Machine` 整机（避开产业链名「机械」）、其余沿用 导线/开关/晶体管/电路/装置/细胞/粘液/组织/肌肉/类器官/生物体/冷凝液/浓缩液/提取液/精魂/散发物/精华
+- 结构名对齐中文文档：`Power Bank` → **超能宝库**、`Power Spawn` → **超能母巢**（文档原文就是这两个名字）
+- `ops` 保留英文：文档里也是「100 点 ops 资源」
+- 资源译名断言扩到 19 条
+
 ## 2.0.5 — 2026-12-12
 
 - **资源译名改成照抄社区中文文档**（<https://screeps-cn.github.io/resources.html> 的「矿物中译名」表），不再自己音译：奥纯（Utrium）、克安（Keanium）、灵摩（Lemergium）、仁笛（Zynthium）、萃托（Catalyst）、寇丁（Ghodium）、氢氧（Hydroxide）、仁克（Zynthium Keanite）、奥灵（Utrium Lemergite）；化合物按文档规律「氢化X / 氧化X、X酸 / X碱、萃X酸 / 萃X碱」

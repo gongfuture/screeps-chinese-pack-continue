@@ -2,7 +2,7 @@
 // @name         screeps-chinese-pack
 // @name:zh-CN   Screeps 汉化
 // @namespace    https://github.com/gongfuture/screeps-chinese-pack
-// @version      2.0.5
+// @version      2.0.6
 // @description  Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @description:zh-CN Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @author       gongfuture
@@ -17,7 +17,7 @@
 "use strict";
 (() => {
   // src/config.ts
-  var VERSION = false ? "dev" : "2.0.5";
+  var VERSION = false ? "dev" : "2.0.6";
   var STORAGE_KEY = "screeps-zh-pack:enabled";
   var DOCUMENT_CN = "https://screeps-cn.gitee.io";
   var BLACKLIST_SELECTOR = [
@@ -3294,7 +3294,7 @@
       { "en-US": "Create a temporary non-repairable rampart structure on the same square with", "zh-CN": "在同一格创建一个临时的不可修复壁垒，拥有" },
       { "en-US": "Increase capacity by", "zh-CN": "容量提升" },
       { "en-US": "Increase damage, repair and heal amount by", "zh-CN": "伤害、维修与治疗量提升" },
-      { "en-US": "Increase power processing speed of a Power Spawn by", "zh-CN": "Power Spawn 的 Power 加工速度提升" },
+      { "en-US": "Increase power processing speed of a Power Spawn by", "zh-CN": "超能母巢的超能加工速度提升" },
       { "en-US": "Increase reaction amount by", "zh-CN": "反应产量提升" },
       { "en-US": "Decrease transfer energy cost and cooldown by", "zh-CN": "传输能量消耗与冷却减少" },
       { "en-US": "Reduce effectiveness by", "zh-CN": "效果降低" },
@@ -3343,8 +3343,8 @@
       { "en-US": "Mineral", "zh-CN": "矿物" },
       { "en-US": "Nuker", "zh-CN": "核弹发射井" },
       { "en-US": "Observer", "zh-CN": "观察者" },
-      { "en-US": "Power Bank", "zh-CN": "Power Bank" },
-      { "en-US": "Power Spawn", "zh-CN": "Power Spawn" },
+      { "en-US": "Power Bank", "zh-CN": "超能宝库" },
+      { "en-US": "Power Spawn", "zh-CN": "超能母巢" },
       { "en-US": "Rampart", "zh-CN": "壁垒" },
       { "en-US": "Road", "zh-CN": "道路" },
       { "en-US": "Source", "zh-CN": "能量源" },
@@ -3659,12 +3659,12 @@
       { "en-US": "Fixtures", "zh-CN": "夹具" },
       { "en-US": "Frame", "zh-CN": "框架" },
       { "en-US": "Hydraulics", "zh-CN": "液压件" },
-      { "en-US": "Machine", "zh-CN": "机械" },
+      { "en-US": "Machine", "zh-CN": "整机" },
       // 电子
       { "en-US": "Wire", "zh-CN": "导线" },
       { "en-US": "Switch", "zh-CN": "开关" },
       { "en-US": "Transistor", "zh-CN": "晶体管" },
-      { "en-US": "Microchip", "zh-CN": "微型芯片" },
+      { "en-US": "Microchip", "zh-CN": "微芯片" },
       { "en-US": "Circuit", "zh-CN": "电路" },
       { "en-US": "Device", "zh-CN": "装置" },
       // 生物

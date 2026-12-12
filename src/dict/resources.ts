@@ -111,12 +111,12 @@ const content: PageContent = {
         { 'en-US': 'Fixtures', 'zh-CN': '夹具' },
         { 'en-US': 'Frame', 'zh-CN': '框架' },
         { 'en-US': 'Hydraulics', 'zh-CN': '液压件' },
-        { 'en-US': 'Machine', 'zh-CN': '机械' },
+        { 'en-US': 'Machine', 'zh-CN': '整机' },
         // 电子
         { 'en-US': 'Wire', 'zh-CN': '导线' },
         { 'en-US': 'Switch', 'zh-CN': '开关' },
         { 'en-US': 'Transistor', 'zh-CN': '晶体管' },
-        { 'en-US': 'Microchip', 'zh-CN': '微型芯片' },
+        { 'en-US': 'Microchip', 'zh-CN': '微芯片' },
         { 'en-US': 'Circuit', 'zh-CN': '电路' },
         { 'en-US': 'Device', 'zh-CN': '装置' },
         // 生物

@@ -73,7 +73,10 @@ describe('资源名（照 screeps-cn 中文文档的译名表）', () => {
         ['Catalyzed Utrium Acid', '萃奥纯酸'],
         ['Catalyzed Keanium Alkalide', '萃克安碱'],
         ['Mist', '迷雾'],
-        ['Biomass', '生物质']
+        ['Biomass', '生物质'],
+        ['Microchip', '微芯片'],
+        ['Machine', '整机'],
+        ['Composite', '复合材料']
     ]
 
     it.each(cases)('%s -> %s', (en, zh) => {
