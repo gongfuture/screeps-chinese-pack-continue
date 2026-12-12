@@ -3,11 +3,11 @@
 
 ---
 
-# screeps-chinese-pack
+# screeps-chinese-pack-continue
 
 Screeps 网页客户端（screeps.com/a）的简体中文汉化油猴脚本。
 
-这一版（v2）是对社区旧版 [HoPGoldy/screeps-chinese-pack](https://github.com/HoPGoldy/screeps-chinese-pack)（v1.3，最后更新于 2021 年）的重写与续维护：引擎重写、词典补全、跟进官方这几年的界面改动（赛季大厅、竞技场、Power、新市场、账号运行时代、像素化商店等）。
+原仓库 [HoPGoldy/screeps-chinese-pack](https://github.com/HoPGoldy/screeps-chinese-pack) 2021 年停更，这个仓库是它的续作：历史从原作者第 170 个提交接上，之后的改动都在上面。
 
 ## 现在翻到什么程度
 
@@ -42,7 +42,7 @@ Screeps 网页客户端（screeps.com/a）的简体中文汉化油猴脚本。
 2. 打开下面这个链接，Tampermonkey 会弹出安装页，点「安装」：
 
 ```
-https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack/main/dist/screeps-chinese-pack.user.js
+https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack-continue/main/dist/screeps-chinese-pack.user.js
 ```
 
 3. 打开或刷新 https://screeps.com/a/ ，右下角出现一个绿色的「中」字小圆点就是生效了。

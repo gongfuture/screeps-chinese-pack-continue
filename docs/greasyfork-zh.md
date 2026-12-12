@@ -31,4 +31,4 @@
 
 ## 许可
 
-MIT。原始脚本版权归 HoPGoldy（huang puguang），本版更新归 gongfuture。源码在 [GitHub](https://github.com/gongfuture/screeps-chinese-pack)。
+MIT。原始脚本版权归 HoPGoldy（huang puguang），本版更新归 gongfuture。源码在 [GitHub](https://github.com/gongfuture/screeps-chinese-pack-continue)。

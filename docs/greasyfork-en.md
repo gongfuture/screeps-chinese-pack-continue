@@ -31,4 +31,4 @@ The state is remembered across reloads. `__screepsZhPack.report()` in the consol
 
 ## License
 
-MIT. Original script © HoPGoldy (huang puguang); v2 updates © gongfuture. Source on [GitHub](https://github.com/gongfuture/screeps-chinese-pack).
+MIT. Original script © HoPGoldy (huang puguang); v2 updates © gongfuture. Source on [GitHub](https://github.com/gongfuture/screeps-chinese-pack-continue).

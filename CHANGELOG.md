@@ -1,5 +1,17 @@
 # 更新日志
 
+## 2.1.1 — 2026-12-12
+
+- 更名：仓库 → `gongfuture/screeps-chinese-pack-continue`，脚本 `@name` → `screeps-chinese-pack-continue`，和原仓库区分开（这是续作，不是原版）
+- ⚠️ 脚本标识（`@name` + `@namespace`）变了，油猴会把它当成另一个脚本：装新版前先把旧的 `screeps-chinese-pack` 删掉，否则两个会同时注入、重复翻译
+- 仓库地址同步写进 `@homepageURL` / `@supportURL` / package.json / 文档 / Greasy Fork 的同步链接
+
+## 2.1.0 — 2026-12-12
+
+- 发布到 Greasy Fork：补 `@homepageURL` / `@supportURL` / `@compatible`，加 `@name:zh-CN` / `@name:en`（中文环境显示「Screeps 汉化」）
+- 新增 `docs/GREASYFORK.md`：导入 URL、发布流程、脚本页文案
+- 脚本页附加信息改为从仓库 `docs/greasyfork-zh.md` 同步
+
 ## 2.0.6 — 2026-12-12
 
 - 商品名统一到同一套译法：`Microchip` 微芯片、`Machine` 整机（避开产业链名「机械」）、其余沿用 导线/开关/晶体管/电路/装置/细胞/粘液/组织/肌肉/类器官/生物体/冷凝液/浓缩液/提取液/精魂/散发物/精华

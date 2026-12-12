@@ -1,7 +1,7 @@
 {
-  "name": "screeps-chinese-pack",
-  "version": "2.1.0",
-  "description": "Screeps 网页客户端简体中文汉化脚本（油猴脚本 / 支持 Tampermonkey、Violentmonkey）",
+  "name": "screeps-chinese-pack-continue",
+  "version": "2.1.1",
+  "description": "Screeps 网页客户端简体中文汉化脚本（原 HoPGoldy/screeps-chinese-pack 的续作）",
   "type": "module",
   "private": true,
   "scripts": {
@@ -29,11 +29,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gongfuture/screeps-chinese-pack.git"
+    "url": "git+https://github.com/gongfuture/screeps-chinese-pack-continue.git"
   },
-  "homepage": "https://github.com/gongfuture/screeps-chinese-pack#readme",
+  "homepage": "https://github.com/gongfuture/screeps-chinese-pack-continue#readme",
   "bugs": {
-    "url": "https://github.com/gongfuture/screeps-chinese-pack/issues"
+    "url": "https://github.com/gongfuture/screeps-chinese-pack-continue/issues"
   },
   "devDependencies": {
     "@types/jsdom": "^30.0.0",

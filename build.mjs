@@ -16,16 +16,16 @@ const watch = process.argv.includes('--watch')
 const OUT_FILE = 'dist/screeps-chinese-pack.user.js'
 
 const banner = `// ==UserScript==
-// @name         screeps-chinese-pack
+// @name         screeps-chinese-pack-continue
 // @name:zh-CN   Screeps 汉化
 // @name:en      Screeps Chinese Pack
-// @namespace    https://github.com/gongfuture/screeps-chinese-pack
+// @namespace    https://github.com/gongfuture/screeps-chinese-pack-continue
 // @version      ${pkg.version}
 // @description  Chinese localization for the Screeps web client: room panels, market, inventory, seasons lobby, account pages.
 // @description:zh-CN 把 screeps.com 网页客户端汉化：房间面板、市场、库存、赛季大厅、账号设置都翻，代码/控制台/聊天保持原样。
 // @author       gongfuture（原作者 HoPGoldy）
-// @homepageURL  https://github.com/gongfuture/screeps-chinese-pack
-// @supportURL   https://github.com/gongfuture/screeps-chinese-pack/issues
+// @homepageURL  https://github.com/gongfuture/screeps-chinese-pack-continue
+// @supportURL   https://github.com/gongfuture/screeps-chinese-pack-continue/issues
 // @match        https://screeps.com/*
 // @match        https://*.screeps.com/*
 // @run-at       document-start

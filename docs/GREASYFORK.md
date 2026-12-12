@@ -2,7 +2,7 @@
 
 发布方式：**从 URL 导入并同步**，GitHub 仓库是唯一事实来源。
 
-- 导入 URL：`https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack/main/dist/screeps-chinese-pack.user.js`
+- 导入 URL：`https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack-continue/main/dist/screeps-chinese-pack.user.js`
 - 之后每次发版：改 `package.json` 的 version → `npm run build` → 提交推送，Greasy Fork 会在同步时把新版本拉过去
 - 注意：Greasy Fork 会剥掉 `@updateURL` / `@downloadURL`，所以从 Greasy Fork 安装的脚本只会从 Greasy Fork 更新，这是它的规则，不用管
 

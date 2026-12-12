@@ -10,7 +10,7 @@ This is a rewrite and continuation of the community script [HoPGoldy/screeps-chi
 2. Open:
 
 ```
-https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack/main/dist/screeps-chinese-pack.user.js
+https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack-continue/main/dist/screeps-chinese-pack.user.js
 ```
 
 3. Reload https://screeps.com/a/ — a green `中` dot appears in the bottom-right corner when it is active.
