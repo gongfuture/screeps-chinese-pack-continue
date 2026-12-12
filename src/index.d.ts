@@ -86,5 +86,17 @@ interface ZhPackApi {
     toggle(): void
     refresh(): void
     report(): Record<string, string>
-    stats(): { rules: number; translated: number; nodes: number }
+    stats(): {
+        rules: number
+        translated: number
+        nodes: number
+        perf: {
+            flushes: number
+            avgFlushMs: number
+            lastFlushMs: number
+            selectorRuns: number
+            avgSelectorMs: number
+        }
+    }
+    resetPerf(): void
 }

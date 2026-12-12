@@ -8,7 +8,7 @@ import {
     translateSubtree
 } from './core/engine'
 import { normalizeText, IGNORE_ATTR } from './core/helpers'
-import { flush, schedule, startObserver, stopObserver } from './core/observer'
+import { flush, perf, resetPerf, schedule, startObserver, stopObserver } from './core/observer'
 import { getStats, initRules, loadForHash } from './core/store'
 import pages from './dict'
 
@@ -229,8 +229,16 @@ const boot = (): void => {
         stats: () => ({
             rules: getStats().rules,
             translated: getTranslatedCount(),
-            nodes: document.querySelectorAll('*').length
-        })
+            nodes: document.querySelectorAll('*').length,
+            perf: {
+                flushes: perf.flushes,
+                avgFlushMs: perf.flushes ? Math.round((perf.flushMs / perf.flushes) * 100) / 100 : 0,
+                lastFlushMs: Math.round(perf.lastFlushMs * 100) / 100,
+                selectorRuns: perf.selectorRuns,
+                avgSelectorMs: perf.selectorRuns ? Math.round((perf.selectorMs / perf.selectorRuns) * 100) / 100 : 0
+            }
+        }),
+        resetPerf
     }
     ;(window as any).__screepsZhPack = api
 

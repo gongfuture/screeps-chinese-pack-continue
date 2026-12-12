@@ -130,6 +130,8 @@ const content: PageContent = {
         { 'en-US': 'Wall', 'zh-CN': '墙' },
         { 'en-US': 'Invader', 'zh-CN': '入侵者' },
         { 'en-US': 'Player 1', 'zh-CN': '玩家 1' },
+        { 'en-US': 'Store', 'zh-CN': '存储' },
+        { 'en-US': 'Empty', 'zh-CN': '空' },
 
         // ---------------------------------------------------------------- 房间操作 / 时间轴
         { 'en-US': 'Place your spawn', 'zh-CN': '放置你的 spawn' },

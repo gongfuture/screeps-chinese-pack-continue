@@ -75,6 +75,8 @@ export const translateText = function (node: Text): boolean {
 
     if (!originals.has(node)) originals.set(node, raw)
     lastWritten.set(node, next)
+    // 观察者靠这个标记跳过我们自己造成的 mutation，避免自产自销
+    ;(node as any).__zhWritten = next
     node.data = next
     translatedCount += 1
     return true
@@ -237,6 +239,7 @@ export const runSelectorRules = function (root: ParentNode = document.body): voi
 export const restoreAll = function (): void {
     for (const [node, original] of originals) {
         if (node.isConnected) node.data = original
+        ;(node as any).__zhWritten = undefined
     }
     originals.clear()
 

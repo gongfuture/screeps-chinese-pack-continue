@@ -2,7 +2,7 @@
 // @name         screeps-chinese-pack
 // @name:zh-CN   Screeps 汉化
 // @namespace    https://github.com/gongfuture/screeps-chinese-pack
-// @version      2.0.0
+// @version      2.0.1
 // @description  Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @description:zh-CN Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @author       gongfuture
@@ -17,7 +17,7 @@
 "use strict";
 (() => {
   // src/config.ts
-  var VERSION = false ? "dev" : "2.0.0";
+  var VERSION = false ? "dev" : "2.0.1";
   var STORAGE_KEY = "screeps-zh-pack:enabled";
   var DOCUMENT_CN = "https://screeps-cn.gitee.io";
   var BLACKLIST_SELECTOR = [
@@ -205,6 +205,7 @@
     if (next === raw) return false;
     if (!originals.has(node)) originals.set(node, raw);
     lastWritten.set(node, next);
+    node.__zhWritten = next;
     node.data = next;
     translatedCount += 1;
     return true;
@@ -328,6 +329,7 @@
   var restoreAll = function() {
     for (const [node, original] of originals) {
       if (node.isConnected) node.data = original;
+      node.__zhWritten = void 0;
     }
     originals.clear();
     for (const [el, attrs] of attrOriginals) {
@@ -370,7 +372,17 @@
   var scheduled = false;
   var observer = null;
   var onFullRescan = null;
-  var batches = 0;
+  var SELECTOR_INTERVAL = 300;
+  var lastSelectorRun = 0;
+  var selectorTimer = null;
+  var perf = {
+    flushes: 0,
+    flushMs: 0,
+    scanMs: 0,
+    selectorRuns: 0,
+    selectorMs: 0,
+    lastFlushMs: 0
+  };
   var schedule = function(node) {
     if (node) pending.add(node);
     if (scheduled) return;
@@ -381,6 +393,27 @@
       requestAnimationFrame(flush);
     }
   };
+  var runSelectorsSoon = function() {
+    const now = performance.now();
+    const wait = SELECTOR_INTERVAL - (now - lastSelectorRun);
+    if (wait <= 0) {
+      lastSelectorRun = now;
+      const t0 = performance.now();
+      runSelectorRules();
+      perf.selectorRuns += 1;
+      perf.selectorMs += performance.now() - t0;
+      return;
+    }
+    if (selectorTimer !== null) return;
+    selectorTimer = window.setTimeout(() => {
+      selectorTimer = null;
+      lastSelectorRun = performance.now();
+      const t1 = performance.now();
+      runSelectorRules();
+      perf.selectorRuns += 1;
+      perf.selectorMs += performance.now() - t1;
+    }, wait);
+  };
   var flush = function() {
     scheduled = false;
     if (loadForHash(document.location.hash)) {
@@ -388,30 +421,41 @@
       onFullRescan == null ? void 0 : onFullRescan();
       return;
     }
-    if (pending.size === 0) {
-      runSelectorRules();
-      return;
+    const t0 = performance.now();
+    if (pending.size > 0) {
+      for (const node of pending) {
+        if (!node.isConnected) continue;
+        translateSubtree(node);
+      }
+      pending.clear();
     }
-    for (const node of pending) {
-      if (!node.isConnected) continue;
-      translateSubtree(node);
-    }
-    pending.clear();
-    runSelectorRules();
-    batches += 1;
-    if (batches % 200 === 0) pruneOriginals();
+    perf.flushes += 1;
+    perf.lastFlushMs = performance.now() - t0;
+    perf.flushMs += perf.lastFlushMs;
+    perf.scanMs += perf.lastFlushMs;
+    runSelectorsSoon();
+    if (perf.flushes % 200 === 0) pruneOriginals();
+  };
+  var isOwnWrite = function(node) {
+    if (node.nodeType !== Node.TEXT_NODE) return false;
+    const text = node;
+    return text.__zhWritten === text.data;
   };
   var collect2 = function(records) {
     for (const record of records) {
+      const target = record.target;
       if (record.type === "childList") {
+        const parent = target.nodeType === Node.ELEMENT_NODE ? target : target.parentElement;
+        if (parent && parent.closest(`[${IGNORE_ATTR}]`)) continue;
         record.addedNodes.forEach((node) => {
           if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) pending.add(node);
         });
       } else if (record.type === "characterData") {
-        pending.add(record.target);
+        if (isOwnWrite(target)) continue;
+        pending.add(target);
       } else if (record.type === "attributes") {
-        if (record.target.nodeType === Node.ELEMENT_NODE) {
-          translateElementAttrs(record.target);
+        if (target.nodeType === Node.ELEMENT_NODE) {
+          translateElementAttrs(target);
         }
       }
     }
@@ -421,7 +465,7 @@
     if (observer) return;
     observer = new MutationObserver((records) => {
       collect2(records);
-      if (!scheduled) schedule();
+      if (pending.size > 0 && !scheduled) schedule();
     });
     observer.observe(document.body, {
       childList: true,
@@ -436,6 +480,18 @@
     observer == null ? void 0 : observer.disconnect();
     observer = null;
     pending.clear();
+    if (selectorTimer !== null) {
+      window.clearTimeout(selectorTimer);
+      selectorTimer = null;
+    }
+  };
+  var resetPerf = () => {
+    perf.flushes = 0;
+    perf.flushMs = 0;
+    perf.scanMs = 0;
+    perf.selectorRuns = 0;
+    perf.selectorMs = 0;
+    perf.lastFlushMs = 0;
   };
 
   // src/pages/overview.ts
@@ -3299,6 +3355,8 @@
       { "en-US": "Wall", "zh-CN": "墙" },
       { "en-US": "Invader", "zh-CN": "入侵者" },
       { "en-US": "Player 1", "zh-CN": "玩家 1" },
+      { "en-US": "Store", "zh-CN": "存储" },
+      { "en-US": "Empty", "zh-CN": "空" },
       // ---------------------------------------------------------------- 房间操作 / 时间轴
       { "en-US": "Place your spawn", "zh-CN": "放置你的 spawn" },
       { "en-US": "Choose location", "zh-CN": "选择位置" },
@@ -3700,8 +3758,16 @@
       stats: () => ({
         rules: getStats().rules,
         translated: getTranslatedCount(),
-        nodes: document.querySelectorAll("*").length
-      })
+        nodes: document.querySelectorAll("*").length,
+        perf: {
+          flushes: perf.flushes,
+          avgFlushMs: perf.flushes ? Math.round(perf.flushMs / perf.flushes * 100) / 100 : 0,
+          lastFlushMs: Math.round(perf.lastFlushMs * 100) / 100,
+          selectorRuns: perf.selectorRuns,
+          avgSelectorMs: perf.selectorRuns ? Math.round(perf.selectorMs / perf.selectorRuns * 100) / 100 : 0
+        }
+      }),
+      resetPerf
     };
     window.__screepsZhPack = api;
     window.setTimeout(() => {
