@@ -56,6 +56,32 @@ describe('文本翻译', () => {
     })
 })
 
+describe('资源名（照 screeps-cn 中文文档的译名表）', () => {
+    const cases: Array<[string, string]> = [
+        ['Zynthium', '仁笛'],
+        ['Utrium', '奥纯'],
+        ['Lemergium', '灵摩'],
+        ['Keanium', '克安'],
+        ['Catalyst', '萃托'],
+        ['Ghodium', '寇丁'],
+        ['Hydroxide', '氢氧'],
+        ['Zynthium Keanite', '仁克'],
+        ['Utrium Lemergite', '奥灵'],
+        ['Utrium bar', '奥纯锭'],
+        ['Utrium Hydride', '氢化奥纯'],
+        ['Utrium Acid', '奥纯酸'],
+        ['Catalyzed Utrium Acid', '萃奥纯酸'],
+        ['Catalyzed Keanium Alkalide', '萃克安碱'],
+        ['Mist', '迷雾'],
+        ['Biomass', '生物质']
+    ]
+
+    it.each(cases)('%s -> %s', (en, zh) => {
+        const dom = boot(`<span id="s">${en}</span>`)
+        expect(textOf(dom, '#s')).toBe(zh)
+    })
+})
+
 describe('运行时行为', () => {
     it('动态插入的节点会被翻译', async () => {
         const dom = boot('<div id="root"></div>')

@@ -118,7 +118,7 @@ const content: PageContent = {
         { 'en-US': 'Mineral', 'zh-CN': '矿物' },
         { 'en-US': 'Nuker', 'zh-CN': '核弹发射井' },
         { 'en-US': 'Observer', 'zh-CN': '观察者' },
-        { 'en-US': 'Power Bank', 'zh-CN': 'Power 银行' },
+        { 'en-US': 'Power Bank', 'zh-CN': 'Power Bank' },
         { 'en-US': 'Power Spawn', 'zh-CN': 'Power Spawn' },
         { 'en-US': 'Rampart', 'zh-CN': '壁垒' },
         { 'en-US': 'Road', 'zh-CN': '道路' },

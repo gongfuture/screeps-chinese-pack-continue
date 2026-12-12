@@ -177,7 +177,7 @@ const s = document.createElement('script'); s.textContent = code; document.head.
 ## 致谢与许可
 
 - 原始脚本：[HoPGoldy/screeps-chinese-pack](https://github.com/HoPGoldy/screeps-chinese-pack)（MIT），以及同源的 [screeps-cn/screeps-chinese-pack](https://github.com/screeps-cn/screeps-chinese-pack)
-- 中文文档站：[screeps-cn.gitee.io](https://screeps-cn.gitee.io)
+- 术语来源：[Screeps 中文文档](https://screeps-cn.github.io/)——矿物名（奥纯 / 克安 / 灵摩 / 仁笛 / 萃托 / 寇丁）、化合物规律、超能（power）等都以它为准，不做自行音译
 - 本仓库沿用 MIT 许可，见 [LICENSE](LICENSE)
 
 Screeps 是 Artem Zatsepin 的作品，本项目与官方无隶属关系。

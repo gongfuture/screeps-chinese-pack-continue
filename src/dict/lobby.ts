@@ -74,11 +74,11 @@ const content: PageContent = {
         { 'en-US': 'Fight with a random player opponent 1 vs 1 until any of you wins.', 'zh-CN': '与随机玩家进行 1v1 对决，直到一方获胜。' },
 
         // ---------------------------------------------------------------- Power 时代
-        { 'en-US': 'Manage Power Creeps', 'zh-CN': '管理 Power Creep' },
-        { 'en-US': 'Power Creeps', 'zh-CN': 'Power Creep' },
-        { 'en-US': 'Power creeps', 'zh-CN': 'Power Creep' },
-        { 'en-US': 'Power Era on Screeps has begun!', 'zh-CN': 'Screeps 的 Power 时代已经开启！' },
-        { 'en-US': 'Jump into Power Era', 'zh-CN': '进入 Power 时代' },
+        { 'en-US': 'Manage Power Creeps', 'zh-CN': '管理超能 creep' },
+        { 'en-US': 'Power Creeps', 'zh-CN': '超能 creep' },
+        { 'en-US': 'Power creeps', 'zh-CN': '超能 creep' },
+        { 'en-US': 'Power Era on Screeps has begun!', 'zh-CN': 'Screeps 的超能时代已经开启！' },
+        { 'en-US': 'Jump into Power Era', 'zh-CN': '进入超能时代' },
         { 'en-US': 'You have no Power Creeps yet.', 'zh-CN': '你还没有 Power Creep。' },
         { 'en-US': 'You need 1 free Power Level in your account to create a new Power Creep.', 'zh-CN': '你需要账户里有 1 点空闲 Power 等级才能创建新的 Power Creep。' },
         { 'en-US': 'You need to have a Power Spawn in the world.', 'zh-CN': '你需要世界里有一个 Power Spawn。' },

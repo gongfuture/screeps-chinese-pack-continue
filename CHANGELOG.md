@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.0.5 — 2026-12-12
+
+- **资源译名改成照抄社区中文文档**（<https://screeps-cn.github.io/resources.html> 的「矿物中译名」表），不再自己音译：奥纯（Utrium）、克安（Keanium）、灵摩（Lemergium）、仁笛（Zynthium）、萃托（Catalyst）、寇丁（Ghodium）、氢氧（Hydroxide）、仁克（Zynthium Keanite）、奥灵（Utrium Lemergite）；化合物按文档规律「氢化X / 氧化X、X酸 / X碱、萃X酸 / 萃X碱」
+- 商品沿用文档里的中文：金属 / 生物质 / 硅 / **迷雾**（之前是「雾」）
+- 术语统一：power → **超能**（Power Creeps → 超能 creep、Power Rank → 超能排名、Power points → 超能点）
+- 测试新增 16 条资源译名断言，以后改词典改错了会直接红
+
 ## 2.0.4 — 2026-12-12
 
 - `enable(persist?)` / `disable(persist?)` 支持不写 `localStorage`，调试和自动化测试用，避免测试动作把用户自己的开关关掉

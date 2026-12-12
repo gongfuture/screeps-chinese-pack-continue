@@ -2,7 +2,7 @@
 // @name         screeps-chinese-pack
 // @name:zh-CN   Screeps 汉化
 // @namespace    https://github.com/gongfuture/screeps-chinese-pack
-// @version      2.0.4
+// @version      2.0.5
 // @description  Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @description:zh-CN Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @author       gongfuture
@@ -17,7 +17,7 @@
 "use strict";
 (() => {
   // src/config.ts
-  var VERSION = false ? "dev" : "2.0.4";
+  var VERSION = false ? "dev" : "2.0.5";
   var STORAGE_KEY = "screeps-zh-pack:enabled";
   var DOCUMENT_CN = "https://screeps-cn.gitee.io";
   var BLACKLIST_SELECTOR = [
@@ -2907,7 +2907,7 @@
       { "en-US": "Creeps", "zh-CN": "Creep" },
       { "en-US": "produced", "zh-CN": "生产" },
       { "en-US": "lost", "zh-CN": "损失" },
-      { "en-US": "Power", "zh-CN": "Power" },
+      { "en-US": "Power", "zh-CN": "超能" },
       { "en-US": "processed", "zh-CN": "加工" },
       { "en-US": "1 hour", "zh-CN": "1 小时" },
       { "en-US": "24 hours", "zh-CN": "24 小时" },
@@ -2948,9 +2948,9 @@
       { "en-US": "Search by name", "zh-CN": "按名称搜索" },
       { "en-US": "YOUR RANK", "zh-CN": "你的排名" },
       { "en-US": "Expansion Rank", "zh-CN": "扩张排名" },
-      { "en-US": "Power Rank", "zh-CN": "Power 排名" },
-      { "en-US": "Power points", "zh-CN": "Power 点数" },
-      { "en-US": "Power enabled:", "zh-CN": "Power 启用：" },
+      { "en-US": "Power Rank", "zh-CN": "超能排名" },
+      { "en-US": "Power points", "zh-CN": "超能点" },
+      { "en-US": "Power enabled:", "zh-CN": "超能已启用：" },
       { "en-US": "Density:", "zh-CN": "密度：" },
       { "en-US": "Hide sent", "zh-CN": "隐藏已发送" },
       { "en-US": "Markdown", "zh-CN": "Markdown" },
@@ -2959,7 +2959,7 @@
       { "en-US": "Market fee", "zh-CN": "市场费用" },
       { "en-US": "Market API", "zh-CN": "市场 API" },
       { "en-US": "Safe mode", "zh-CN": "安全模式" },
-      { "en-US": "POWER", "zh-CN": "POWER" },
+      { "en-US": "POWER", "zh-CN": "超能" },
       { "en-US": "GCL", "zh-CN": "GCL" },
       { "en-US": "GPL", "zh-CN": "GPL" },
       // ---------------------------------------------------------------- 排行榜说明
@@ -3159,11 +3159,11 @@
       { "en-US": "Duel", "zh-CN": "决斗" },
       { "en-US": "Fight with a random player opponent 1 vs 1 until any of you wins.", "zh-CN": "与随机玩家进行 1v1 对决，直到一方获胜。" },
       // ---------------------------------------------------------------- Power 时代
-      { "en-US": "Manage Power Creeps", "zh-CN": "管理 Power Creep" },
-      { "en-US": "Power Creeps", "zh-CN": "Power Creep" },
-      { "en-US": "Power creeps", "zh-CN": "Power Creep" },
-      { "en-US": "Power Era on Screeps has begun!", "zh-CN": "Screeps 的 Power 时代已经开启！" },
-      { "en-US": "Jump into Power Era", "zh-CN": "进入 Power 时代" },
+      { "en-US": "Manage Power Creeps", "zh-CN": "管理超能 creep" },
+      { "en-US": "Power Creeps", "zh-CN": "超能 creep" },
+      { "en-US": "Power creeps", "zh-CN": "超能 creep" },
+      { "en-US": "Power Era on Screeps has begun!", "zh-CN": "Screeps 的超能时代已经开启！" },
+      { "en-US": "Jump into Power Era", "zh-CN": "进入超能时代" },
       { "en-US": "You have no Power Creeps yet.", "zh-CN": "你还没有 Power Creep。" },
       { "en-US": "You need 1 free Power Level in your account to create a new Power Creep.", "zh-CN": "你需要账户里有 1 点空闲 Power 等级才能创建新的 Power Creep。" },
       { "en-US": "You need to have a Power Spawn in the world.", "zh-CN": "你需要世界里有一个 Power Spawn。" },
@@ -3343,7 +3343,7 @@
       { "en-US": "Mineral", "zh-CN": "矿物" },
       { "en-US": "Nuker", "zh-CN": "核弹发射井" },
       { "en-US": "Observer", "zh-CN": "观察者" },
-      { "en-US": "Power Bank", "zh-CN": "Power 银行" },
+      { "en-US": "Power Bank", "zh-CN": "Power Bank" },
       { "en-US": "Power Spawn", "zh-CN": "Power Spawn" },
       { "en-US": "Rampart", "zh-CN": "壁垒" },
       { "en-US": "Road", "zh-CN": "道路" },
@@ -3568,31 +3568,33 @@
   var ELEMENT = {
     Hydrogen: "氢",
     Oxygen: "氧",
-    Utrium: "乌特里姆",
-    Lemergium: "勒默基姆",
-    Keanium: "基尼姆",
-    Zynthium: "锌锡姆",
-    Catalyst: "催化剂",
-    Ghodium: "戈迪姆"
+    Utrium: "奥纯",
+    Lemergium: "灵摩",
+    Keanium: "克安",
+    Zynthium: "仁笛",
+    Catalyst: "萃托",
+    Ghodium: "寇丁"
   };
-  var SUFFIX = {
-    Hydride: "氢化物",
+  var TIER1 = {
+    Hydride: "氢化",
+    Oxide: "氧化"
+  };
+  var TIER2 = {
     Acid: "酸",
-    Oxide: "氧化物",
-    Alkalide: "碱化物"
+    Alkalide: "碱"
   };
   var content37 = {
     hashs: ["#!/"],
     content: [
-      // ---------------------------------------------------------------- 一级矿物
+      // ---------------------------------------------------------------- 基本元素
       { "en-US": "Hydrogen", "zh-CN": "氢" },
       { "en-US": "Oxygen", "zh-CN": "氧" },
-      { "en-US": "Utrium", "zh-CN": "乌特里姆" },
-      { "en-US": "Lemergium", "zh-CN": "勒默基姆" },
-      { "en-US": "Keanium", "zh-CN": "基尼姆" },
-      { "en-US": "Zynthium", "zh-CN": "锌锡姆" },
-      { "en-US": "Catalyst", "zh-CN": "催化剂" },
-      { "en-US": "Ghodium", "zh-CN": "戈迪姆" },
+      { "en-US": "Utrium", "zh-CN": "奥纯" },
+      { "en-US": "Lemergium", "zh-CN": "灵摩" },
+      { "en-US": "Keanium", "zh-CN": "克安" },
+      { "en-US": "Zynthium", "zh-CN": "仁笛" },
+      { "en-US": "Catalyst", "zh-CN": "萃托" },
+      { "en-US": "Ghodium", "zh-CN": "寇丁" },
       { "en-US": "Ops", "zh-CN": "ops" },
       // ---------------------------------------------------------------- 矿物锭
       {
@@ -3603,60 +3605,76 @@
           return m ? `${(_a2 = ELEMENT[m[1]]) != null ? _a2 : m[1]}锭` : text;
         }
       },
-      // ---------------------------------------------------------------- 化合物：氢化物 / 酸 / 氧化物 / 碱化物
+      // ---------------------------------------------------------------- 一级化合物（氢化 / 氧化）
       {
-        "en-US": /^(Utrium|Lemergium|Keanium|Zynthium|Ghodium) (Hydride|Acid|Oxide|Alkalide)$/,
+        "en-US": /^(Utrium|Lemergium|Keanium|Zynthium|Ghodium) (Hydride|Oxide)$/,
         "zh-CN": (text) => {
           var _a2, _b;
           const m = /^(\w+) (\w+)$/.exec(text);
           if (!m) return text;
-          return `${(_a2 = ELEMENT[m[1]]) != null ? _a2 : m[1]}${(_b = SUFFIX[m[2]]) != null ? _b : m[2]}`;
+          return `${(_a2 = TIER1[m[2]]) != null ? _a2 : ""}${(_b = ELEMENT[m[1]]) != null ? _b : m[1]}`;
         }
       },
+      // ---------------------------------------------------------------- 二级化合物（酸 / 碱）
+      {
+        "en-US": /^(Utrium|Lemergium|Keanium|Zynthium|Ghodium) (Acid|Alkalide)$/,
+        "zh-CN": (text) => {
+          var _a2, _b;
+          const m = /^(\w+) (\w+)$/.exec(text);
+          if (!m) return text;
+          return `${(_a2 = ELEMENT[m[1]]) != null ? _a2 : m[1]}${(_b = TIER2[m[2]]) != null ? _b : m[2]}`;
+        }
+      },
+      // ---------------------------------------------------------------- 三级化合物（萃X酸 / 萃X碱）
       {
         "en-US": /^Catalyzed (Utrium|Lemergium|Keanium|Zynthium|Ghodium) (Acid|Alkalide)$/,
         "zh-CN": (text) => {
           var _a2, _b;
           const m = /^Catalyzed (\w+) (\w+)$/.exec(text);
           if (!m) return text;
-          return `催化${(_a2 = ELEMENT[m[1]]) != null ? _a2 : m[1]}${(_b = SUFFIX[m[2]]) != null ? _b : m[2]}`;
+          return `萃${(_a2 = ELEMENT[m[1]]) != null ? _a2 : m[1]}${(_b = TIER2[m[2]]) != null ? _b : m[2]}`;
         }
       },
       // ---------------------------------------------------------------- 特殊化合物
-      { "en-US": "Hydroxide", "zh-CN": "氢氧化物" },
-      { "en-US": "Zynthium Keanite", "zh-CN": "锌锡姆基尼特" },
-      { "en-US": "Utrium Lemergite", "zh-CN": "乌特里姆勒默基特" },
-      { "en-US": "Ghodium melt", "zh-CN": "戈迪姆熔液" },
-      // ---------------------------------------------------------------- 工厂商品
+      { "en-US": "Hydroxide", "zh-CN": "氢氧" },
+      { "en-US": "Zynthium Keanite", "zh-CN": "仁克" },
+      { "en-US": "Utrium Lemergite", "zh-CN": "奥灵" },
+      { "en-US": "Ghodium melt", "zh-CN": "寇丁熔液" },
+      // ---------------------------------------------------------------- 原始商品（文档里有中文名）
       { "en-US": "Metal", "zh-CN": "金属" },
       { "en-US": "Biomass", "zh-CN": "生物质" },
       { "en-US": "Silicon", "zh-CN": "硅" },
-      { "en-US": "Mist", "zh-CN": "雾" },
+      { "en-US": "Mist", "zh-CN": "迷雾" },
       { "en-US": "Purifier", "zh-CN": "净化剂" },
       { "en-US": "Battery", "zh-CN": "电池" },
       { "en-US": "Oxidant", "zh-CN": "氧化剂" },
       { "en-US": "Reductant", "zh-CN": "还原剂" },
+      // ---------------------------------------------------------------- 加工商品（四条产业链）
       { "en-US": "Composite", "zh-CN": "复合材料" },
       { "en-US": "Crystal", "zh-CN": "晶体" },
       { "en-US": "Liquid", "zh-CN": "液体" },
+      // 机械
       { "en-US": "Alloy", "zh-CN": "合金" },
       { "en-US": "Tube", "zh-CN": "管材" },
       { "en-US": "Fixtures", "zh-CN": "夹具" },
       { "en-US": "Frame", "zh-CN": "框架" },
       { "en-US": "Hydraulics", "zh-CN": "液压件" },
       { "en-US": "Machine", "zh-CN": "机械" },
-      { "en-US": "Cell", "zh-CN": "细胞" },
-      { "en-US": "Phlegm", "zh-CN": "粘液" },
-      { "en-US": "Tissue", "zh-CN": "组织" },
-      { "en-US": "Muscle", "zh-CN": "肌肉" },
-      { "en-US": "Organoid", "zh-CN": "类器官" },
-      { "en-US": "Organism", "zh-CN": "生物体" },
+      // 电子
       { "en-US": "Wire", "zh-CN": "导线" },
       { "en-US": "Switch", "zh-CN": "开关" },
       { "en-US": "Transistor", "zh-CN": "晶体管" },
       { "en-US": "Microchip", "zh-CN": "微型芯片" },
       { "en-US": "Circuit", "zh-CN": "电路" },
       { "en-US": "Device", "zh-CN": "装置" },
+      // 生物
+      { "en-US": "Cell", "zh-CN": "细胞" },
+      { "en-US": "Phlegm", "zh-CN": "粘液" },
+      { "en-US": "Tissue", "zh-CN": "组织" },
+      { "en-US": "Muscle", "zh-CN": "肌肉" },
+      { "en-US": "Organoid", "zh-CN": "类器官" },
+      { "en-US": "Organism", "zh-CN": "生物体" },
+      // 奥秘
       { "en-US": "Condensate", "zh-CN": "冷凝液" },
       { "en-US": "Concentrate", "zh-CN": "浓缩液" },
       { "en-US": "Extract", "zh-CN": "提取液" },
