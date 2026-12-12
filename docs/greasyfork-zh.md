@@ -1,5 +1,9 @@
 > 把 [Screeps](https://screeps.com) 网页客户端（`screeps.com/a`）汉化。基于社区旧版 [HoPGoldy/screeps-chinese-pack](https://github.com/HoPGoldy/screeps-chinese-pack)（v1.3，2021 年停更）重写，跟进这几年的新界面：赛季大厅、竞技场、超能时代、新市场、库存像素化、账号运行时代。
 
+![房间里的大多数面板已经是中文](https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack-continue/main/docs/img/room.jpg)
+
+![市场里的资源名：仁笛、灵摩、奥纯、克安、萃托](https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack-continue/main/docs/img/market.jpg)
+
 ## 翻了什么
 
 - 顶栏、左侧主菜单、CPU / 内存条

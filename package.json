@@ -1,6 +1,6 @@
 {
   "name": "screeps-chinese-pack-continue",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Screeps 网页客户端简体中文汉化脚本（原 HoPGoldy/screeps-chinese-pack 的续作）",
   "type": "module",
   "private": true,

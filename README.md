@@ -9,6 +9,10 @@ Screeps 网页客户端（screeps.com/a）的简体中文汉化油猴脚本。
 
 原仓库 [HoPGoldy/screeps-chinese-pack](https://github.com/HoPGoldy/screeps-chinese-pack) 2021 年停更，这个仓库是它的续作：历史从原作者第 170 个提交接上，之后的改动都在上面。
 
+![房间界面](docs/img/room.jpg)
+
+![市场里的资源名](docs/img/market.jpg)
+
 ## 现在翻到什么程度
 
 以下数字是对着**官方页面里的文案**实测出来的，不是估的：

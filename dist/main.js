@@ -3,7 +3,7 @@
 // @name:zh-CN   Screeps 汉化
 // @name:en      Screeps Chinese Pack
 // @namespace    https://github.com/gongfuture/screeps-chinese-pack-continue
-// @version      2.1.1
+// @version      2.1.2
 // @description  Chinese localization for the Screeps web client: room panels, market, inventory, seasons lobby, account pages.
 // @description:zh-CN 把 screeps.com 网页客户端汉化：房间面板、市场、库存、赛季大厅、账号设置都翻，代码/控制台/聊天保持原样。
 // @author       gongfuture（原作者 HoPGoldy）
@@ -22,7 +22,7 @@
 "use strict";
 (() => {
   // src/config.ts
-  var VERSION = false ? "dev" : "2.1.1";
+  var VERSION = false ? "dev" : "2.1.2";
   var STORAGE_KEY = "screeps-zh-pack:enabled";
   var DOCUMENT_CN = "https://screeps-cn.gitee.io";
   var BLACKLIST_SELECTOR = [
