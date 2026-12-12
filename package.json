@@ -19,6 +19,9 @@
     "localization"
   ],
   "author": "gongfuture",
+  "engines": {
+    "node": ">=22.22.2"
+  },
   "contributors": [
     "HoPGoldy <https://github.com/HoPGoldy>",
     "screeps-cn <https://github.com/screeps-cn>"
