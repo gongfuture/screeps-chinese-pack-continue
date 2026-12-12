@@ -118,20 +118,20 @@ const rescan = (): void => {
     runSelectorRules()
 }
 
-const enable = (): void => {
+const enable = (persist = true): void => {
     if (enabled) return
     enabled = true
-    saveEnabled(true)
+    if (persist) saveEnabled(true)
     renderChip()
     rescan()
     startObserver(rescan)
     toast('汉化已开启')
 }
 
-const disable = (): void => {
+const disable = (persist = true): void => {
     if (!enabled) return
     enabled = false
-    saveEnabled(false)
+    if (persist) saveEnabled(false)
     renderChip()
     stopObserver()
     restoreAll()

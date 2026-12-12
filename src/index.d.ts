@@ -81,8 +81,9 @@ interface MultipleMap {
 interface ZhPackApi {
     version: string
     enabled: boolean
-    enable(): void
-    disable(): void
+    /** persist=false 时不写 localStorage（调试/自动测试用） */
+    enable(persist?: boolean): void
+    disable(persist?: boolean): void
     toggle(): void
     refresh(): void
     report(): Record<string, string>

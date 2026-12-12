@@ -1,6 +1,6 @@
 {
   "name": "screeps-chinese-pack",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Screeps 网页客户端简体中文汉化脚本（油猴脚本 / 支持 Tampermonkey、Violentmonkey）",
   "type": "module",
   "private": true,

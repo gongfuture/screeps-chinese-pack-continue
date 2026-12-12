@@ -2,7 +2,7 @@
 // @name         screeps-chinese-pack
 // @name:zh-CN   Screeps 汉化
 // @namespace    https://github.com/gongfuture/screeps-chinese-pack
-// @version      2.0.3
+// @version      2.0.4
 // @description  Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @description:zh-CN Screeps 网页客户端简体中文汉化（持续跟进官方界面改动）
 // @author       gongfuture
@@ -17,7 +17,7 @@
 "use strict";
 (() => {
   // src/config.ts
-  var VERSION = false ? "dev" : "2.0.3";
+  var VERSION = false ? "dev" : "2.0.4";
   var STORAGE_KEY = "screeps-zh-pack:enabled";
   var DOCUMENT_CN = "https://screeps-cn.gitee.io";
   var BLACKLIST_SELECTOR = [
@@ -3807,19 +3807,19 @@
     translateSubtree(document.body);
     runSelectorRules();
   };
-  var enable = () => {
+  var enable = (persist = true) => {
     if (enabled) return;
     enabled = true;
-    saveEnabled(true);
+    if (persist) saveEnabled(true);
     renderChip();
     rescan();
     startObserver(rescan);
     toast("汉化已开启");
   };
-  var disable = () => {
+  var disable = (persist = true) => {
     if (!enabled) return;
     enabled = false;
-    saveEnabled(false);
+    if (persist) saveEnabled(false);
     renderChip();
     stopObserver();
     restoreAll();
