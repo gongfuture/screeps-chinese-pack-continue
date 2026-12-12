@@ -5,6 +5,9 @@
 
 # screeps-chinese-pack-continue
 
+[![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-%E5%AE%89%E8%A3%85-blue.svg)](https://greasyfork.org/zh-CN/scripts/610436-screeps-chinese-pack-continue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 Screeps 网页客户端（screeps.com/a）的简体中文汉化油猴脚本。
 
 原仓库 [HoPGoldy/screeps-chinese-pack](https://github.com/HoPGoldy/screeps-chinese-pack) 2021 年停更，这个仓库是它的续作：历史从原作者第 170 个提交接上，之后的改动都在上面。
@@ -40,24 +43,32 @@ Screeps 网页客户端（screeps.com/a）的简体中文汉化油猴脚本。
 
 ## 安装
 
-### 方式一：从链接安装（推荐）
+### 方式一：Greasy Fork（推荐）
 
-1. 装 [Tampermonkey](https://www.tampermonkey.net/)（或 Violentmonkey）
-2. 打开下面这个链接，Tampermonkey 会弹出安装页，点「安装」：
+1. 装 [Tampermonkey](https://www.tampermonkey.net/)、[Violentmonkey](https://violentmonkey.github.io/) 这类用户脚本管理器
+2. 打开脚本页点「安装此脚本」：
+
+**<https://greasyfork.org/zh-CN/scripts/610436-screeps-chinese-pack-continue>**
+
+装上去的脚本会从 Greasy Fork 自动更新（仓库这边一推，油叉经 webhook 同步，你再点一下「检查脚本更新」就行）。
+
+### 方式二：直接从 GitHub 装
+
+打开下面这个链接，油猴会弹出安装页：
 
 ```
 https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack-continue/main/dist/screeps-chinese-pack.user.js
 ```
 
-3. 打开或刷新 https://screeps.com/a/ ，右下角出现一个绿色的「中」字小圆点就是生效了。
+> 这条走的是仓库产物，更新跟着 GitHub 走，和 Greasy Fork 那份是同一份代码，**两个不要同时装**。
 
-> 更新：Tampermonkey 默认每 24 小时检查一次脚本更新；也可以右键油猴图标 →「检查脚本更新」。
->
-> 还没推到 GitHub 时也可以本地装：把 `dist/screeps-chinese-pack.user.js` 直接拖进浏览器窗口，Tampermonkey 会弹出安装页。
+### 生效确认
 
-### 方式二：手动粘贴
+打开或刷新 <https://screeps.com/a/>，右下角出现一个「中」字小圆点就是生效了。控制台执行 `__screepsZhPack.stats().version` 能看到当前版本号。
 
-打开 Tampermonkey 面板 → 新建脚本 → 把 `dist/screeps-chinese-pack.user.js` 的全部内容粘进去 → Ctrl+S 保存。
+### 方式三：手动粘贴
+
+打开油猴面板 → 新建脚本 → 把 `dist/screeps-chinese-pack.user.js` 的全部内容粘进去 → Ctrl+S 保存。
 
 ## 用法
 

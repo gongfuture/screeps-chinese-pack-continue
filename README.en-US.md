@@ -1,4 +1,7 @@
-# screeps-chinese-pack
+# screeps-chinese-pack-continue
+
+[![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-install-blue.svg)](https://greasyfork.org/en/scripts/610436-screeps-chinese-pack-continue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 A Simplified Chinese localization userscript for the Screeps web client (screeps.com/a).
 
@@ -6,14 +9,21 @@ This is a rewrite and continuation of the community script [HoPGoldy/screeps-chi
 
 ## Install
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/) (or Violentmonkey).
-2. Open:
+### From Greasy Fork (recommended)
+
+Install a userscript manager such as [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/), then hit **Install this script** on:
+
+<https://greasyfork.org/en/scripts/610436-screeps-chinese-pack-continue>
+
+### Straight from GitHub
 
 ```
 https://raw.githubusercontent.com/gongfuture/screeps-chinese-pack-continue/main/dist/screeps-chinese-pack.user.js
 ```
 
-3. Reload https://screeps.com/a/ — a green `中` dot appears in the bottom-right corner when it is active.
+Both routes ship the same code — do not install both.
+
+Then reload <https://screeps.com/a/>: a `中` dot in the bottom-right corner means it is active, and `__screepsZhPack.stats().version` in the console prints the running version.
 
 ## Usage
 
